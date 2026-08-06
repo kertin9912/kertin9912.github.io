@@ -1,27 +1,43 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
+import { InterestCard, ProjectCard, SkillTag, TypeWriter } from "./portfolio-components";
+import styles from "./page.module.css";
 
 const RESUME_HREF = {
   cn: "/gejin-2y-frontend.pdf",
   en: "/kertin.pdf",
 } as const;
 
+const FRING_WECHAT_ARTICLE_URL = "https://mp.weixin.qq.com/s/uoaOOfi1jBAUDsUqAXEN9w";
+
 const typewriterData = {
-  en: ["Frontend Architect", "AI Integration Expert", "Meituan Engineer"],
-  cn: ["前端架构师", "AI 整合专家", "美团工程师"],
-};
+  en: ["a Frontend Architect", "an AI Integration Expert", "an Open Source Builder"],
+  cn: ["前端工程师", "AI 应用开发者", "开源项目作者"],
+} as const;
+
+const FRONTEND_SKILLS = ["React/Next.js", "Vue 3/Nuxt", "TypeScript", "Tailwind CSS", "WebGL/Three.js"] as const;
+const AI_SKILLS = ["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pinecone)"] as const;
+const ARCHITECTURE_SKILLS = ["Micro-frontends", "CI/CD Pipelines", "Performance Tuning", "System Design"] as const;
+const ZEACT_TAGS = ["React 18", "TypeScript", "Canvas", "Vitest"] as const;
+const RIVO_TAGS = ["Python", "Multi-Agent", "MCP", "A2A", "RAG"] as const;
+const SPORTS_TAGS = {
+  en: ["Basketball", "Football", "Tennis"],
+  cn: ["篮球", "足球", "网球"],
+} as const;
 
 const i18nData = {
   en: {
     nav_brand: "admin",
     nav_exp: "Experience",
     nav_skills: "Skills",
+    nav_projects: "Projects",
+    nav_interests: "Beyond",
     nav_contact: "Initialize",
     hero_boot: "System.boot()",
     hero_loaded: "Core modules loaded",
     hero_query: "Querying identity profile...",
-    hero_hi: "Hi, I'm a",
+    hero_hi: "Hi, I'm",
     hero_desc:
       "Bridging the gap between cutting-edge AI models and exceptional user interfaces. Specializing in high-performance web applications and intelligent agent integrations.",
     hero_btn_repo: "View Git Graph",
@@ -32,11 +48,35 @@ const i18nData = {
     skill_frontend: "Frontend Core",
     skill_ai: "AI Integration",
     skill_arch: "Architecture",
+    projects_eyebrow: "Selected Builds",
+    projects_title: "Personal Projects",
+    projects_intro: "Independent systems built to turn performance and agent engineering ideas into working software.",
+    project_status: "Active",
+    project_source: "Source Code",
+    project_demo: "Live Demo",
+    zeact_kind: "React Performance System",
+    zeact_desc:
+      "Scenario-tuned React primitives for virtual chat, selective market-data subscriptions, real-time charts, live media, and frame-scheduled state.",
+    rivo_kind: "AI Agent Engineering Lab",
+    rivo_desc:
+      "A modular AI agent engineering lab for ReAct, plan-and-execute, multi-agent collaboration, A2A, MCP, persistent memory, and RAG.",
+    interests_eyebrow: "Off the Clock",
+    interests_title: "Beyond Code",
+    interests_intro: "When I'm away from the editor, I'm usually playing sports or reading about markets.",
+    sports_eyebrow: "Sports",
+    sports_title: "Always up for a game",
+    sports_desc: "I enjoy almost any sport. Basketball, football, and tennis are the ones I come back to most.",
+    markets_eyebrow: "Markets",
+    markets_title: "Investing & Macro",
+    markets_desc: "I invest and spend a lot of time following markets and the macro economy. I write down my observations and research notes on WeChat.",
+    wechat_label: "WeChat",
+    wechat_name: "@Fring的笔记",
+    wechat_hint: "Read a recent article on WeChat",
     exp_title: "Experience Log",
     exp_view_all: "View Full Log",
     exp_job1_title: "Senior Frontend Engineer",
     exp_job1_desc:
-      "Architected next-gen delivery tracking dashboard. Reduced initial load time by 40% using WASM and Rust integration.",
+      "Owned frontend architecture, performance, and stability for Meituan's medical-aesthetics live-commerce products across WeChat Mini Programs, React Native, and React SaaS.",
     exp_job2_title: "East China Normal University",
     exp_job2_period: "2017 - 2024",
     exp_job2_org: "@ Shanghai",
@@ -48,13 +88,15 @@ const i18nData = {
     nav_brand: "管理员",
     nav_exp: "工作经历",
     nav_skills: "技能",
+    nav_projects: "项目",
+    nav_interests: "兴趣",
     nav_contact: "初始化",
     hero_boot: "系统.启动()",
     hero_loaded: "核心模块已加载",
     hero_query: "正在查询身份配置...",
     hero_hi: "你好，我是",
     hero_desc:
-      "连接前沿AI模型与卓越用户界面的桥梁。专注于高性能Web应用和智能体（Agent）集成。",
+      "我主要做前端工程，也在研究怎么把 AI Agent 接进实际产品。平时比较在意性能和交互细节，做出来的东西得先好用。",
     hero_btn_repo: "查看Git提交",
     hero_btn_resume: "个人简历.pdf",
     status_title: "状态",
@@ -63,219 +105,89 @@ const i18nData = {
     skill_frontend: "前端核心",
     skill_ai: "AI集成",
     skill_arch: "架构设计",
+    projects_eyebrow: "自己写的",
+    projects_title: "个人项目",
+    projects_intro: "我自己做的一些东西，主要围绕前端性能和 AI Agent。代码都在 GitHub。",
+    project_status: "还在更新",
+    project_source: "查看源码",
+    project_demo: "在线演示",
+    zeact_kind: "React 性能工具",
+    zeact_desc:
+      "Zeact 是我为高频更新页面写的一套 React 工具。里面有聊天长列表、行情订阅与图表、直播状态，还有按帧合并更新的 Hooks。",
+    rivo_kind: "AI Agent 实验项目",
+    rivo_desc:
+      "我用 Rivo 拆解 AI Agent 的工程问题。ReAct、任务规划、多 Agent 协作、A2A、MCP、记忆和 RAG 都有可运行的实现，方便边跑边看。",
+    interests_eyebrow: "工作之外",
+    interests_title: "我平时还会做什么",
+    interests_intro: "离开电脑以后，我通常在运动，或者看市场和宏观数据。",
+    sports_eyebrow: "体育运动",
+    sports_title: "有球就想上场",
+    sports_desc: "我喜欢各类体育运动，平时打得最多的是篮球、足球和网球。只要有人约，基本都愿意试试。",
+    markets_eyebrow: "市场研究",
+    markets_title: "投资与宏观",
+    markets_desc: "我也是一名投资者，平时会跟踪宏观经济和市场变化。相关的观察和研究笔记会写在微信公众号「Fring的笔记」里。",
+    wechat_label: "微信公众号",
+    wechat_name: "@Fring的笔记",
+    wechat_hint: "读一篇最近的文章",
     exp_title: "经验日志",
     exp_view_all: "查看完整日志",
     exp_job1_title: "高级前端工程师",
     exp_job1_desc:
-      "构建下一代外卖追踪仪表盘。通过WASM和Rust集成将初始加载时间缩短40%。",
+      "在美团医美业务负责私域直播产品的前端架构、性能与稳定性治理，覆盖微信小程序、React Native 和 React SaaS。",
     exp_job2_title: "华东师范大学",
     exp_job2_period: "2017 - 2024",
     exp_job2_org: "@ 上海",
     exp_job2_desc:
-      "计算机相关专业本硕就读，具备扎实的专业基础与工程能力。",
+      "在华东师范大学完成计算机相关专业的本科和硕士学习。",
     footer_status: "系统状态: ",
   },
 };
 
-const TypeWriter = ({ lang }: { lang: "en" | "cn" }) => {
-  const [displayText, setDisplayText] = useState("");
-  const stateRef = useRef({ isDeleting: false, txtIndex: 0, charIndex: 0 });
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    stateRef.current = { isDeleting: false, txtIndex: 0, charIndex: 0 };
-    const resetTimer = setTimeout(() => setDisplayText(""), 0);
-
-    const tick = () => {
-      const { isDeleting, txtIndex, charIndex } = stateRef.current;
-      const words = typewriterData[lang];
-      const currentWord = words[txtIndex % words.length];
-      let nextCharIndex = charIndex;
-      let nextIsDeleting = isDeleting;
-      let nextTxtIndex = txtIndex;
-      let speed = 80;
-
-      if (isDeleting) {
-        nextCharIndex = charIndex - 1;
-        speed = 40;
-        setDisplayText(currentWord.substring(0, nextCharIndex));
-      } else {
-        nextCharIndex = charIndex + 1;
-        speed = 80;
-        setDisplayText(currentWord.substring(0, nextCharIndex));
-      }
-
-      if (!isDeleting && nextCharIndex === currentWord.length) {
-        speed = 2000;
-        nextIsDeleting = true;
-      } else if (isDeleting && nextCharIndex === 0) {
-        nextIsDeleting = false;
-        nextTxtIndex = txtIndex + 1;
-        speed = 500;
-      }
-
-      stateRef.current = {
-        isDeleting: nextIsDeleting,
-        txtIndex: nextTxtIndex,
-        charIndex: nextCharIndex,
-      };
-      timerRef.current = setTimeout(tick, speed);
-    };
-
-    timerRef.current = setTimeout(tick, 300);
-    return () => {
-      clearTimeout(resetTimer);
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [lang]);
-
-  return (
-    <span className="flex items-center text-[#00f5ff] h-[1.2em]">
-      <span>{displayText}</span>
-      <span
-        style={{
-          display: "inline-block",
-          width: "0.75rem",
-          height: "0.8em",
-          marginLeft: "0.25rem",
-          position: "relative",
-          top: "0.1em",
-          backgroundColor: "#00f5ff",
-          animation: "blink 1s step-end infinite",
-        }}
-      />
-    </span>
-  );
+const PAGE_BACKGROUND: React.CSSProperties = {
+  backgroundColor: "var(--page-bg)",
+  color: "var(--page-text)",
+  backgroundImage:
+    "linear-gradient(to right, var(--page-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--page-grid-line) 1px, transparent 1px)",
+  backgroundSize: "40px 40px",
 };
 
-const SkillTag = ({ children, hoverColor }: { children: React.ReactNode; hoverColor: "cyan" | "purple" | "blue" }) => {
-  const [hovered, setHovered] = useState(false);
-  const colorMap = {
-    cyan: { border: "rgba(0,245,255,0.5)", color: "#00f5ff" },
-    purple: { border: "rgba(168,85,247,0.5)", color: "#a855f7" },
-    blue: { border: "rgba(59,130,246,0.5)", color: "#3b82f6" },
-  };
-  const c = colorMap[hoverColor] || colorMap.cyan;
-  return (
-    <span
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        display: "inline-block",
-        padding: "0.25rem 0.75rem",
-        fontSize: "0.75rem",
-        fontWeight: 500,
-        borderRadius: "0.375rem",
-        background: "rgba(255,255,255,0.05)",
-        border: hovered ? `1px solid ${c.border}` : "1px solid rgba(255,255,255,0.1)",
-        color: hovered ? c.color : undefined,
-        cursor: "default",
-        transition: "all 0.2s",
-      }}
-    >
-      {children}
-    </span>
-  );
+const NAV_SURFACE: React.CSSProperties = {
+  backgroundColor: "var(--nav-bg)",
+  borderBottom: "1px solid var(--border)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
 };
 
-const App = () => {
-  const [isDark, setIsDark] = useState(true);
+const CARD_SURFACE: React.CSSProperties = {
+  background: "var(--surface)",
+  border: "1px solid var(--border)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+};
+
+const scrollToSection = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+};
+
+const toggleTheme = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+};
+
+export default function PortfolioPage() {
   const [lang, setLang] = useState<"en" | "cn">("en");
   const t = i18nData[lang];
-
-  useEffect(() => {
-    const style = document.createElement("style");
-    style.textContent = `
-      @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
-      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-      @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-      ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.2); border-radius: 4px; }
-      ::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.5); }
-      .animate-blink { animation: blink 1s step-end infinite; }
-      .animate-pulse-slow { animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-      .animate-float { animation: float 6s ease-in-out infinite; }
-      .text-gradient-cyber {
-        background: linear-gradient(to right, #00f5ff, #3b82f6, #a855f7);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-      .font-mono { font-family: 'Fira Code', 'JetBrains Mono', monospace; }
-      .font-sans { font-family: 'Inter', system-ui, sans-serif; }
-    `;
-    document.head.appendChild(style);
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
-
-  const bgStyle = isDark
-    ? {
-        backgroundColor: "#0a0a0f",
-        color: "#e2e8f0",
-        backgroundImage:
-          "linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-      }
-    : {
-        backgroundColor: "#f8fafc",
-        color: "#0f172a",
-        backgroundImage:
-          "linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)",
-        backgroundSize: "40px 40px",
-      };
-
-  const navStyle = isDark
-    ? {
-        backgroundColor: "rgba(10,10,15,0.7)",
-        borderBottom: "1px solid rgba(255,255,255,0.1)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-      }
-    : {
-        backgroundColor: "rgba(255,255,255,0.7)",
-        borderBottom: "1px solid rgba(0,0,0,0.1)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-      };
-
-  const cardBase = isDark
-    ? {
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.1)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-      }
-    : {
-        background: "rgba(0,0,0,0.03)",
-        border: "1px solid rgba(0,0,0,0.1)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-      };
-
-  const textMuted = isDark ? "#94a3b8" : "#64748b";
-  const textMain = isDark ? "#ffffff" : "#0f172a";
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <div
       style={{
-        ...bgStyle,
+        ...PAGE_BACKGROUND,
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
         position: "relative",
         overflowX: "hidden",
-        fontFamily: "Inter, system-ui, sans-serif",
+        fontFamily: "var(--font-sans)",
       }}
     >
       <div
@@ -284,7 +196,7 @@ const App = () => {
           borderRadius: "50%",
           filter: "blur(100px)",
           zIndex: 0,
-          opacity: isDark ? 0.15 : 0.05,
+          opacity: "var(--ambient-opacity)",
           pointerEvents: "none",
           backgroundColor: "#00f5ff",
           width: 500,
@@ -299,7 +211,7 @@ const App = () => {
           borderRadius: "50%",
           filter: "blur(100px)",
           zIndex: 0,
-          opacity: isDark ? 0.15 : 0.05,
+          opacity: "var(--ambient-opacity)",
           pointerEvents: "none",
           backgroundColor: "#a855f7",
           width: 600,
@@ -311,7 +223,7 @@ const App = () => {
 
       <nav
         style={{
-          ...navStyle,
+          ...NAV_SURFACE,
           position: "fixed",
           top: 0,
           width: "100%",
@@ -334,8 +246,8 @@ const App = () => {
                 width: 32,
                 height: 32,
                 borderRadius: 8,
-                background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)",
-                border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -359,7 +271,7 @@ const App = () => {
             </div>
             <span
               style={{
-                fontFamily: "Fira Code, monospace",
+                fontFamily: "var(--font-mono)",
                 fontWeight: 700,
                 fontSize: "0.875rem",
                 letterSpacing: "0.05em",
@@ -369,26 +281,38 @@ const App = () => {
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "2rem", fontSize: "0.875rem", fontWeight: 500 }}>
+          <div className={styles.navLinks}>
             <button
-              onClick={() => scrollTo("experience")}
-              style={{ background: "none", border: "none", cursor: "pointer", color: textMuted, transition: "color 0.2s" }}
-              onMouseEnter={(e) => ((e.target as HTMLButtonElement).style.color = "#00f5ff")}
-              onMouseLeave={(e) => ((e.target as HTMLButtonElement).style.color = textMuted)}
+              className={styles.navButton}
+              data-accent="purple"
+              onClick={() => scrollToSection("projects")}
+            >
+              {t.nav_projects}
+            </button>
+            <button
+              className={styles.navButton}
+              data-accent="cyan"
+              onClick={() => scrollToSection("experience")}
             >
               {t.nav_exp}
             </button>
             <button
-              onClick={() => scrollTo("skills")}
-              style={{ background: "none", border: "none", cursor: "pointer", color: textMuted, transition: "color 0.2s" }}
-              onMouseEnter={(e) => ((e.target as HTMLButtonElement).style.color = "#3b82f6")}
-              onMouseLeave={(e) => ((e.target as HTMLButtonElement).style.color = textMuted)}
+              className={styles.navButton}
+              data-accent="blue"
+              onClick={() => scrollToSection("skills")}
             >
               {t.nav_skills}
             </button>
+            <button
+              className={styles.navButton}
+              data-accent="amber"
+              onClick={() => scrollToSection("interests")}
+            >
+              {t.nav_interests}
+            </button>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+          <div className={styles.navActions}>
             <button
               onClick={() => setLang((l) => (l === "en" ? "cn" : "en"))}
               style={{
@@ -396,14 +320,14 @@ const App = () => {
                 alignItems: "center",
                 gap: "0.5rem",
                 fontSize: "0.75rem",
-                fontFamily: "Fira Code, monospace",
+                fontFamily: "var(--font-mono)",
                 fontWeight: 700,
                 padding: "0.375rem 0.75rem",
                 borderRadius: "9999px",
-                border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
+                border: "1px solid var(--border)",
                 background: "none",
                 cursor: "pointer",
-                color: isDark ? "#e2e8f0" : "#0f172a",
+                color: "var(--page-text)",
                 transition: "all 0.2s",
               }}
             >
@@ -426,14 +350,16 @@ const App = () => {
             </button>
 
             <button
-              onClick={() => setIsDark((d) => !d)}
+              onClick={toggleTheme}
+              aria-label="Toggle color mode"
+              title="Toggle color mode"
               style={{
                 padding: "0.5rem",
                 borderRadius: "9999px",
-                border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
+                border: "1px solid var(--border)",
                 background: "none",
                 cursor: "pointer",
-                color: isDark ? "#e2e8f0" : "#0f172a",
+                color: "var(--page-text)",
                 transition: "all 0.2s",
                 display: "flex",
                 alignItems: "center",
@@ -442,30 +368,21 @@ const App = () => {
                 height: 36,
               }}
             >
-              {isDark ? (
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5"></circle>
-                  <line x1="12" y1="1" x2="12" y2="3"></line>
-                  <line x1="12" y1="21" x2="12" y2="23"></line>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                  <line x1="1" y1="12" x2="3" y2="12"></line>
-                  <line x1="21" y1="12" x2="23" y2="12"></line>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-              )}
+              <svg className={styles.moonIcon} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <svg className={styles.sunIcon} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+              </svg>
             </button>
 
             <button
-              onClick={() => scrollTo("contact")}
+              className={styles.navContact}
+              onClick={() => scrollToSection("contact")}
               style={{
-                background: isDark ? "#ffffff" : "#0f172a",
-                color: isDark ? "#000000" : "#ffffff",
+                background: "var(--hero-button-bg)",
+                color: "var(--hero-button-text)",
                 padding: "0.375rem 1rem",
                 borderRadius: "9999px",
                 fontSize: "0.875rem",
@@ -497,12 +414,12 @@ const App = () => {
           gap: "1.5rem",
         }}
       >
-        <section style={{ ...cardBase, borderRadius: "1rem", overflow: "hidden" }}>
+        <section style={{ ...CARD_SURFACE, borderRadius: "1rem", overflow: "hidden" }}>
           <div
             style={{
               padding: "0.75rem 1rem",
-              borderBottom: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
-              background: isDark ? "rgba(0,0,0,0.2)" : "rgba(0,0,0,0.05)",
+              borderBottom: "1px solid var(--border)",
+              background: "var(--surface-soft)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -513,7 +430,7 @@ const App = () => {
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(234,179,8,0.8)", border: "1px solid rgba(234,179,8,0.5)" }}></div>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(34,197,94,0.8)", border: "1px solid rgba(34,197,94,0.5)" }}></div>
             </div>
-            <div style={{ fontSize: "0.75rem", fontFamily: "Fira Code, monospace", color: textMuted, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <div style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
@@ -523,19 +440,19 @@ const App = () => {
             <div style={{ width: 48 }}></div>
           </div>
 
-          <div style={{ padding: "2.5rem", fontFamily: "Fira Code, monospace", fontSize: "1rem", lineHeight: 1.75 }}>
-            <p style={{ color: textMuted, marginBottom: "0.5rem" }}>&gt; {t.hero_boot}</p>
-            <p style={{ color: isDark ? "#4ade80" : "#16a34a", marginBottom: "0.5rem" }}>&gt; [OK] {t.hero_loaded}</p>
-            <p style={{ color: textMuted, marginBottom: "1.5rem" }}>&gt; {t.hero_query}</p>
+          <div style={{ padding: "2.5rem", fontFamily: "var(--font-mono)", fontSize: "1rem", lineHeight: 1.75 }}>
+            <p style={{ color: "var(--text-muted)", marginBottom: "0.5rem" }}>&gt; {t.hero_boot}</p>
+            <p style={{ color: "var(--success)", marginBottom: "0.5rem" }}>&gt; [OK] {t.hero_loaded}</p>
+            <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem" }}>&gt; {t.hero_query}</p>
 
             <h1
               style={{
                 fontSize: "3rem",
                 fontWeight: 700,
-                fontFamily: "Inter, system-ui, sans-serif",
+                fontFamily: "var(--font-sans)",
                 letterSpacing: "-0.02em",
                 marginBottom: "1rem",
-                color: textMain,
+                color: "var(--text-main)",
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
@@ -543,33 +460,22 @@ const App = () => {
               }}
             >
               <span>{t.hero_hi}</span>
-              <TypeWriter lang={lang} />
+              <TypeWriter words={typewriterData[lang]} />
             </h1>
 
-            <p style={{ marginTop: "1.5rem", color: textMuted, maxWidth: "42rem", fontFamily: "Inter, system-ui, sans-serif", fontSize: "1.125rem" }}>
+            <p style={{ marginTop: "1.5rem", color: "var(--text-muted)", maxWidth: "42rem", fontFamily: "var(--font-sans)", fontSize: "1.125rem" }}>
               {t.hero_desc}
             </p>
 
             <div style={{ marginTop: "2rem", display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               <button
+                className={styles.primaryAction}
+                onClick={() => scrollToSection("projects")}
                 style={{
-                  background: isDark ? "#ffffff" : "#0f172a",
-                  color: isDark ? "#000000" : "#ffffff",
                   padding: "0.625rem 1.5rem",
                   borderRadius: "0.5rem",
-                  fontFamily: "Inter, system-ui, sans-serif",
+                  fontFamily: "var(--font-sans)",
                   fontWeight: 500,
-                  border: "none",
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "#00f5ff";
-                  e.currentTarget.style.color = "#000";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = isDark ? "#ffffff" : "#0f172a";
-                  e.currentTarget.style.color = isDark ? "#000" : "#fff";
                 }}
               >
                 {t.hero_btn_repo}
@@ -580,12 +486,12 @@ const App = () => {
                 style={{
                   padding: "0.625rem 1.5rem",
                   borderRadius: "0.5rem",
-                  fontFamily: "Inter, system-ui, sans-serif",
+                  fontFamily: "var(--font-sans)",
                   fontWeight: 500,
-                  border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
+                  border: "1px solid var(--border)",
                   background: "none",
                   cursor: "pointer",
-                  color: isDark ? "#e2e8f0" : "#0f172a",
+                  color: "var(--page-text)",
                   transition: "all 0.2s",
                   display: "flex",
                   alignItems: "center",
@@ -604,10 +510,10 @@ const App = () => {
           </div>
         </section>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.5rem" }}>
+        <div className={styles.bentoGrid}>
           <div
             style={{
-              ...cardBase,
+              ...CARD_SURFACE,
               borderRadius: "1rem",
               padding: "1.5rem",
               gridColumn: "span 1",
@@ -621,7 +527,7 @@ const App = () => {
                 <h3
                   style={{
                     fontSize: "0.75rem",
-                    fontFamily: "Fira Code, monospace",
+                    fontFamily: "var(--font-mono)",
                     fontWeight: 700,
                     letterSpacing: "0.1em",
                     color: "#a855f7",
@@ -640,16 +546,16 @@ const App = () => {
               </div>
               <div
                 style={{
-                  background: isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.05)",
+                  background: "var(--surface-inset)",
                   borderRadius: "0.5rem",
                   padding: "0.75rem",
-                  border: isDark ? "1px solid rgba(255,255,255,0.05)" : "1px solid rgba(0,0,0,0.1)",
-                  fontFamily: "Fira Code, monospace",
+                  border: "1px solid var(--border-soft)",
+                  fontFamily: "var(--font-mono)",
                   fontSize: "0.75rem",
                 }}
               >
-                <p style={{ color: textMuted, marginBottom: "0.25rem" }}>Last commit:</p>
-                <p style={{ color: textMain, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <p style={{ color: "var(--text-muted)", marginBottom: "0.25rem" }}>Last commit:</p>
+                <p style={{ color: "var(--text-main)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   feat: integrate local LLM inference engine
                 </p>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.75rem" }}>
@@ -672,10 +578,10 @@ const App = () => {
               style={{
                 marginTop: "1rem",
                 paddingTop: "1rem",
-                borderTop: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
+                borderTop: "1px solid var(--border)",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: textMuted }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-muted)" }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 20v-6M6 20V10M18 20V4"></path>
                 </svg>
@@ -684,13 +590,13 @@ const App = () => {
             </div>
           </div>
 
-          <div id="skills" style={{ ...cardBase, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 3" }}>
-            <h3 style={{ fontSize: "0.75rem", fontFamily: "Fira Code, monospace", fontWeight: 700, letterSpacing: "0.1em", color: "#00f5ff", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+          <div id="skills" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 3" }}>
+            <h3 style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#00f5ff", textTransform: "uppercase", marginBottom: "1.5rem" }}>
               {t.skills_title}
             </h3>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
+            <div className={styles.skillsGrid}>
               <div>
-                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: isDark ? "#cbd5e1" : "#374151", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
@@ -698,15 +604,15 @@ const App = () => {
                   {t.skill_frontend}
                 </h4>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                  {["React/Next.js", "Vue 3/Nuxt", "TypeScript", "Tailwind CSS", "WebGL/Three.js"].map((s) => (
-                    <SkillTag key={s} hoverColor="cyan">
+                  {FRONTEND_SKILLS.map((s) => (
+                    <SkillTag key={s} accent="cyan">
                       {s}
                     </SkillTag>
                   ))}
                 </div>
               </div>
               <div>
-                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: isDark ? "#cbd5e1" : "#374151", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2v20"></path>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -714,15 +620,15 @@ const App = () => {
                   {t.skill_ai}
                 </h4>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                  {["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pinecone)"].map((s) => (
-                    <SkillTag key={s} hoverColor="purple">
+                  {AI_SKILLS.map((s) => (
+                    <SkillTag key={s} accent="purple">
                       {s}
                     </SkillTag>
                   ))}
                 </div>
               </div>
               <div>
-                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: isDark ? "#cbd5e1" : "#374151", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                     <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -731,8 +637,8 @@ const App = () => {
                   {t.skill_arch}
                 </h4>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                  {["Micro-frontends", "CI/CD Pipelines", "Performance Tuning", "System Design"].map((s) => (
-                    <SkillTag key={s} hoverColor="blue">
+                  {ARCHITECTURE_SKILLS.map((s) => (
+                    <SkillTag key={s} accent="blue">
                       {s}
                     </SkillTag>
                   ))}
@@ -741,16 +647,61 @@ const App = () => {
             </div>
           </div>
 
-          <div id="experience" style={{ ...cardBase, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 4" }}>
+          <section
+            id="projects"
+            className={styles.projectsSection}
+            style={{
+              ...CARD_SURFACE,
+              gridColumn: "span 4",
+            } as React.CSSProperties}
+          >
+            <div className={styles.projectsHeader}>
+              <div>
+                <p className={styles.sectionEyebrow}>{`// ${t.projects_eyebrow}`}</p>
+                <h2 className={styles.projectsTitle}>{t.projects_title}</h2>
+              </div>
+              <p className={styles.projectsIntro}>{t.projects_intro}</p>
+            </div>
+            <div className={styles.projectGrid}>
+              <ProjectCard
+                index="01"
+                name="Zeact"
+                kind={t.zeact_kind}
+                description={t.zeact_desc}
+                status={t.project_status}
+                tags={ZEACT_TAGS}
+                accent="#00f5ff"
+                variant="zeact"
+                sourceHref="https://github.com/Jiupeidun/Zeact"
+                sourceLabel={t.project_source}
+                demoHref="https://jiupeidun.github.io/Zeact/"
+                demoLabel={t.project_demo}
+              />
+              <ProjectCard
+                index="02"
+                name="Rivo"
+                kind={t.rivo_kind}
+                description={t.rivo_desc}
+                status={t.project_status}
+                tags={RIVO_TAGS}
+                accent="#a855f7"
+                variant="rivo"
+                sourceHref="https://github.com/Jiupeidun/Rivo"
+                sourceLabel={t.project_source}
+                demoLabel={t.project_demo}
+              />
+            </div>
+          </section>
+
+          <div id="experience" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-              <h3 style={{ fontSize: "0.75rem", fontFamily: "Fira Code, monospace", fontWeight: 700, letterSpacing: "0.1em", color: "#3b82f6", textTransform: "uppercase" }}>
+              <h3 style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#3b82f6", textTransform: "uppercase" }}>
                 {t.exp_title}
               </h3>
               <a
+                className={styles.mutedLink}
                 href="#"
-                style={{ fontSize: "0.75rem", color: textMuted, display: "flex", alignItems: "center", gap: "0.25rem", textDecoration: "none", transition: "color 0.2s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#3b82f6")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = textMuted)}
+                style={{ fontSize: "0.75rem", display: "flex", alignItems: "center", gap: "0.25rem", textDecoration: "none" }}
               >
                 {t.exp_view_all}
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -773,7 +724,7 @@ const App = () => {
                     height: 12,
                     borderRadius: "50%",
                     border: "1px solid #3b82f6",
-                    background: isDark ? "#0a0a0f" : "#f8fafc",
+                    background: "var(--page-bg)",
                     boxShadow: "0 0 10px rgba(59,130,246,0.8)",
                     flexShrink: 0,
                     zIndex: 1,
@@ -784,16 +735,16 @@ const App = () => {
                     flex: 1,
                     padding: "1rem",
                     borderRadius: "0.75rem",
-                    border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
-                    background: isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.03)",
+                    border: "1px solid var(--border)",
+                    background: "var(--surface-raised)",
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
-                    <h4 style={{ fontWeight: 700, color: textMain, fontSize: "0.875rem" }}>{t.exp_job1_title}</h4>
-                    <span style={{ fontSize: "0.625rem", fontFamily: "Fira Code, monospace", color: "#3b82f6", background: "rgba(59,130,246,0.1)", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>2024 - 2026</span>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-main)", fontSize: "0.875rem" }}>{t.exp_job1_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "#3b82f6", background: "rgba(59,130,246,0.1)", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>2024 - 2026</span>
                   </div>
-                  <p style={{ fontSize: "0.75rem", color: textMuted, marginBottom: "0.5rem", fontFamily: "Fira Code, monospace" }}>@ Meituan</p>
-                  <p style={{ fontSize: "0.75rem", color: textMuted, lineHeight: 1.6 }}>{t.exp_job1_desc}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>@ Meituan</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job1_desc}</p>
                 </div>
               </div>
 
@@ -807,34 +758,67 @@ const App = () => {
                     height: 12,
                     borderRadius: "50%",
                     border: "1px solid #64748b",
-                    background: isDark ? "#0a0a0f" : "#f8fafc",
+                    background: "var(--page-bg)",
                     flexShrink: 0,
                     zIndex: 1,
                     transition: "border-color 0.2s",
                   }}
                 ></div>
                 <div
-                  style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", border: "1px solid transparent", transition: "border-color 0.2s" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "transparent")}
+                  className={styles.experienceEntry}
+                  style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", borderStyle: "solid", borderWidth: 1 }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
-                    <h4 style={{ fontWeight: 700, color: isDark ? "#cbd5e1" : "#374151", fontSize: "0.875rem" }}>{t.exp_job2_title}</h4>
-                    <span style={{ fontSize: "0.625rem", fontFamily: "Fira Code, monospace", color: textMuted }}>{t.exp_job2_period}</span>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.exp_job2_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>{t.exp_job2_period}</span>
                   </div>
-                  <p style={{ fontSize: "0.75rem", color: textMuted, marginBottom: "0.5rem", fontFamily: "Fira Code, monospace" }}>{t.exp_job2_org}</p>
-                  <p style={{ fontSize: "0.75rem", color: textMuted, lineHeight: 1.6 }}>{t.exp_job2_desc}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>{t.exp_job2_org}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job2_desc}</p>
                 </div>
               </div>
             </div>
           </div>
+
+          <section
+            id="interests"
+            className={styles.interestsSection}
+            style={{ ...CARD_SURFACE, gridColumn: "span 4" }}
+          >
+            <div className={styles.interestsHeader}>
+              <div>
+                <p className={styles.interestsEyebrow}>{`// ${t.interests_eyebrow}`}</p>
+                <h2 className={styles.interestsTitle}>{t.interests_title}</h2>
+              </div>
+              <p className={styles.interestsIntro}>{t.interests_intro}</p>
+            </div>
+            <div className={styles.interestGrid}>
+              <InterestCard
+                variant="sports"
+                eyebrow={t.sports_eyebrow}
+                title={t.sports_title}
+                description={t.sports_desc}
+                tags={SPORTS_TAGS[lang]}
+              />
+              <InterestCard
+                variant="markets"
+                eyebrow={t.markets_eyebrow}
+                title={t.markets_title}
+                description={t.markets_desc}
+                accountLabel={t.wechat_label}
+                accountName={t.wechat_name}
+                accountHint={t.wechat_hint}
+                accountHref={FRING_WECHAT_ARTICLE_URL}
+              />
+            </div>
+          </section>
         </div>
       </main>
 
       <footer
+        id="contact"
         style={{
-          borderTop: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.1)",
-          background: isDark ? "rgba(0,0,0,0.5)" : "rgba(255,255,255,0.5)",
+          borderTop: "1px solid var(--border)",
+          background: "var(--footer-bg)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           padding: "2rem 0",
@@ -842,10 +826,10 @@ const App = () => {
         }}
       >
         <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 1.5rem", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: textMuted, fontFamily: "Fira Code, monospace" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "#00f5ff" }}>sys</span>.admin © 2026
           </div>
-          <div style={{ fontSize: "0.75rem", color: textMuted, fontFamily: "Fira Code, monospace" }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
             {t.footer_status}
             <span style={{ color: "#22c55e" }}>Online</span>
           </div>
@@ -853,6 +837,4 @@ const App = () => {
       </footer>
     </div>
   );
-};
-
-export default App;
+}
