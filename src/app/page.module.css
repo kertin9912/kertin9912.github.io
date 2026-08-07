@@ -1,3 +1,47 @@
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--hero-button-text);
+  background: var(--hero-button-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 160ms ease;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.srOnly {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.brandButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--page-text);
+  background: none;
+  cursor: pointer;
+}
+
 .navLinks {
   display: flex;
   align-items: center;
@@ -199,6 +243,30 @@
   gap: 1rem;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+.footerMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.agentFriendlyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid color-mix(in srgb, #22c55e 38%, var(--border));
+  border-radius: 9999px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.agentFriendlyBadge span {
+  color: #22c55e;
+  font-size: 0.625rem;
 }
 
 .footerEmail {
@@ -756,11 +824,13 @@
   }
 
   .footerInner,
+  .footerMeta,
   .footerEmail {
     align-items: flex-start;
   }
 
-  .footerInner {
+  .footerInner,
+  .footerMeta {
     flex-direction: column;
   }
 

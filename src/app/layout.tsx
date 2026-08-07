@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Fira_Code, Inter } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = "https://kertin9912.github.io";
+const SITE_TITLE = "Kertin | Frontend Engineer & AI Builder";
+const SITE_DESCRIPTION =
+  "Kertin's personal portfolio covering frontend engineering, AI agent projects, Web security work, experience, resume, and contact information.";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -22,12 +27,72 @@ const themeInitializationScript = `
 `;
 
 export const metadata: Metadata = {
-  title: "Kertin",
-  description: "Personal resume and portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Kertin",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Kertin",
+  url: SITE_URL,
+  email: "mailto:kkertin1214@gmail.com",
+  jobTitle: "Frontend Engineer",
+  knowsAbout: [
+    "Frontend engineering",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "AI agents",
+    "Web performance",
+    "Web security",
+  ],
+  sameAs: [
+    "https://github.com/kertin9912",
+    "https://github.com/Jiupeidun",
+  ],
+  mainEntityOfPage: SITE_URL,
+  subjectOf: [
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Zeact",
+      codeRepository: "https://github.com/Jiupeidun/Zeact",
+      description: "React performance primitives for high-frequency UI scenarios.",
+      programmingLanguage: "TypeScript",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Rivo",
+      codeRepository: "https://github.com/Jiupeidun/Rivo",
+      description: "AI agent engineering lab for ReAct, planning, multi-agent collaboration, MCP, memory, and RAG.",
+      programmingLanguage: "Python",
+    },
+    {
+      "@type": "CreativeWork",
+      name: "FrontGuard",
+      description: "Planned frontend security scanner for headers, CSP, third-party scripts, source maps, cookies, and DOM security risks.",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -43,6 +108,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body>{children}</body>
     </html>

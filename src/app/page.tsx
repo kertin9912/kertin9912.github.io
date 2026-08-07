@@ -44,6 +44,9 @@ const i18nData = {
       "Bridging the gap between cutting-edge AI models and exceptional user interfaces. Specializing in high-performance web applications and intelligent agent integrations.",
     hero_btn_repo: "View Git Graph",
     hero_btn_resume: "Resume.pdf",
+    skip_to_content: "Skip to main content",
+    brand_home_label: "Back to top",
+    language_toggle_label: "Switch language",
     status_title: "GitHub Activity",
     status_latest_commit: "Latest commit",
     status_loading: "Fetching the latest commit...",
@@ -83,7 +86,7 @@ const i18nData = {
     wechat_hint: "Read a recent article on WeChat",
     exp_title: "Experience Log",
     exp_view_all: "View Full Log",
-    exp_job1_title: "Senior Frontend Engineer",
+    exp_job1_title: "Software Engineer",
     exp_job1_desc:
       "Owned frontend architecture, performance, and stability for Meituan's medical-aesthetics live-commerce products across WeChat Mini Programs, React Native, and React SaaS.",
     exp_job2_title: "East China Normal University",
@@ -100,6 +103,10 @@ const i18nData = {
     exp_job4_org: "@ SAP Shanghai",
     exp_job4_desc: "Internship experience at SAP in Shanghai.",
     footer_email: "Email",
+    agent_friendly_badge: "This is an agent-friendly website",
+    agent_summary_title: "Agent-readable profile summary",
+    agent_summary_body:
+      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, and planned FrontGuard.",
   },
   cn: {
     nav_brand: "管理员",
@@ -116,6 +123,9 @@ const i18nData = {
       "我主要做前端工程，也在研究怎么把 AI Agent 接进实际产品。平时比较在意性能和交互细节，做出来的东西得先好用。",
     hero_btn_repo: "查看Git提交",
     hero_btn_resume: "个人简历.pdf",
+    skip_to_content: "跳到主要内容",
+    brand_home_label: "回到页面顶部",
+    language_toggle_label: "切换语言",
     status_title: "GitHub 动态",
     status_latest_commit: "最近一次提交",
     status_loading: "正在读取最新提交...",
@@ -155,7 +165,7 @@ const i18nData = {
     wechat_hint: "读一篇最近的文章",
     exp_title: "经验日志",
     exp_view_all: "查看完整日志",
-    exp_job1_title: "高级前端工程师",
+    exp_job1_title: "软件工程师",
     exp_job1_desc:
       "在美团医美业务负责私域直播产品的前端架构、性能与稳定性治理，覆盖微信小程序、React Native 和 React SaaS。",
     exp_job2_title: "华东师范大学",
@@ -172,6 +182,10 @@ const i18nData = {
     exp_job4_org: "@ SAP 上海",
     exp_job4_desc: "在上海 SAP 完成实习。",
     footer_email: "邮箱",
+    agent_friendly_badge: "This is an agent-friendly website",
+    agent_summary_title: "Agent 可读的个人信息摘要",
+    agent_summary_body:
+      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo，以及计划中的 FrontGuard。",
   },
 };
 
@@ -201,6 +215,10 @@ const scrollToSection = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 };
 
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 const toggleTheme = () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
@@ -222,7 +240,11 @@ export default function PortfolioPage() {
         fontFamily: "var(--font-sans)",
       }}
     >
+      <a className={styles.skipLink} href="#main-content">
+        {t.skip_to_content}
+      </a>
       <div
+        aria-hidden="true"
         style={{
           position: "fixed",
           borderRadius: "50%",
@@ -238,6 +260,7 @@ export default function PortfolioPage() {
         }}
       ></div>
       <div
+        aria-hidden="true"
         style={{
           position: "fixed",
           borderRadius: "50%",
@@ -254,6 +277,7 @@ export default function PortfolioPage() {
       ></div>
 
       <nav
+        aria-label="Primary navigation"
         style={{
           ...NAV_SURFACE,
           position: "fixed",
@@ -272,7 +296,7 @@ export default function PortfolioPage() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", cursor: "pointer" }}>
+          <button className={styles.brandButton} onClick={scrollToTop} aria-label={t.brand_home_label}>
             <div
               style={{
                 width: 32,
@@ -286,6 +310,7 @@ export default function PortfolioPage() {
               }}
             >
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
                 height="18"
@@ -311,13 +336,14 @@ export default function PortfolioPage() {
             >
               <span style={{ color: "#00f5ff" }}>sys</span>.{t.nav_brand}
             </span>
-          </div>
+          </button>
 
           <div className={styles.navLinks}>
             <button
               className={styles.navButton}
               data-accent="purple"
               onClick={() => scrollToSection("projects")}
+              aria-label={t.nav_projects}
             >
               {t.nav_projects}
             </button>
@@ -325,6 +351,7 @@ export default function PortfolioPage() {
               className={styles.navButton}
               data-accent="cyan"
               onClick={() => scrollToSection("experience")}
+              aria-label={t.nav_exp}
             >
               {t.nav_exp}
             </button>
@@ -332,6 +359,7 @@ export default function PortfolioPage() {
               className={styles.navButton}
               data-accent="blue"
               onClick={() => scrollToSection("skills")}
+              aria-label={t.nav_skills}
             >
               {t.nav_skills}
             </button>
@@ -339,6 +367,7 @@ export default function PortfolioPage() {
               className={styles.navButton}
               data-accent="amber"
               onClick={() => scrollToSection("interests")}
+              aria-label={t.nav_interests}
             >
               {t.nav_interests}
             </button>
@@ -347,6 +376,8 @@ export default function PortfolioPage() {
           <div className={styles.navActions}>
             <button
               onClick={() => setLang((l) => (l === "en" ? "cn" : "en"))}
+              aria-label={t.language_toggle_label}
+              title={t.language_toggle_label}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -364,6 +395,7 @@ export default function PortfolioPage() {
               }}
             >
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"
                 height="14"
@@ -412,6 +444,7 @@ export default function PortfolioPage() {
             <button
               className={styles.navContact}
               onClick={() => scrollToSection("contact")}
+              aria-label={t.nav_contact}
               style={{
                 background: "var(--hero-button-bg)",
                 color: "var(--hero-button-text)",
@@ -431,6 +464,7 @@ export default function PortfolioPage() {
       </nav>
 
       <main
+        id="main-content"
         style={{
           flexGrow: 1,
           paddingTop: "7rem",
@@ -446,7 +480,17 @@ export default function PortfolioPage() {
           gap: "1.5rem",
         }}
       >
-        <section style={{ ...CARD_SURFACE, borderRadius: "1rem", overflow: "hidden" }}>
+        <section className={styles.srOnly} aria-labelledby="agent-summary-title">
+          <h2 id="agent-summary-title">{t.agent_summary_title}</h2>
+          <p>{t.agent_summary_body}</p>
+          <ul>
+            <li>Email: {CONTACT_EMAIL}</li>
+            <li>Resume: {RESUME_HREF[lang]}</li>
+            <li>Projects: Zeact, Rivo, FrontGuard</li>
+            <li>Machine-readable files: /llms.txt and /agent-profile.json</li>
+          </ul>
+        </section>
+        <section aria-labelledby="hero-title" style={{ ...CARD_SURFACE, borderRadius: "1rem", overflow: "hidden" }}>
           <div
             style={{
               padding: "0.75rem 1rem",
@@ -457,13 +501,13 @@ export default function PortfolioPage() {
               justifyContent: "space-between",
             }}
           >
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+            <div aria-hidden="true" style={{ display: "flex", gap: "0.5rem" }}>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(239,68,68,0.8)", border: "1px solid rgba(239,68,68,0.5)" }}></div>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(234,179,8,0.8)", border: "1px solid rgba(234,179,8,0.5)" }}></div>
               <div style={{ width: 12, height: 12, borderRadius: "50%", background: "rgba(34,197,94,0.8)", border: "1px solid rgba(34,197,94,0.5)" }}></div>
             </div>
             <div style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
@@ -478,6 +522,7 @@ export default function PortfolioPage() {
             <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem" }}>&gt; {t.hero_query}</p>
 
             <h1
+              id="hero-title"
               style={{
                 fontSize: "3rem",
                 fontWeight: 700,
@@ -503,6 +548,7 @@ export default function PortfolioPage() {
               <button
                 className={styles.primaryAction}
                 onClick={() => scrollToSection("projects")}
+                aria-label={t.hero_btn_repo}
                 style={{
                   padding: "0.625rem 1.5rem",
                   borderRadius: "0.5rem",
@@ -531,7 +577,7 @@ export default function PortfolioPage() {
                   textDecoration: "none",
                 }}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -554,14 +600,14 @@ export default function PortfolioPage() {
             }}
           />
 
-          <div id="skills" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 3" }}>
-            <h3 style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#00f5ff", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+          <section id="skills" aria-labelledby="skills-title" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 3" }}>
+            <h2 id="skills-title" style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#00f5ff", textTransform: "uppercase", marginBottom: "1.5rem" }}>
               {t.skills_title}
-            </h3>
+            </h2>
             <div className={styles.skillsGrid}>
               <div>
                 <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
                   </svg>
@@ -577,7 +623,7 @@ export default function PortfolioPage() {
               </div>
               <div>
                 <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2v20"></path>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                   </svg>
@@ -593,7 +639,7 @@ export default function PortfolioPage() {
               </div>
               <div>
                 <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                     <line x1="8" y1="21" x2="16" y2="21"></line>
                     <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -609,7 +655,7 @@ export default function PortfolioPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
           <section
             id="projects"
@@ -668,18 +714,18 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          <div id="experience" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 4" }}>
+          <section id="experience" aria-labelledby="experience-title" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-              <h3 style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#3b82f6", textTransform: "uppercase" }}>
+              <h2 id="experience-title" style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#3b82f6", textTransform: "uppercase" }}>
                 {t.exp_title}
-              </h3>
+              </h2>
               <a
                 className={styles.mutedLink}
-                href="#"
+                href={RESUME_HREF[lang]}
                 style={{ fontSize: "0.75rem", display: "flex", alignItems: "center", gap: "0.25rem", textDecoration: "none" }}
               >
                 {t.exp_view_all}
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
@@ -687,10 +733,11 @@ export default function PortfolioPage() {
             </div>
 
             <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-              <div style={{ position: "absolute", left: 5, top: 0, bottom: 0, width: 2, background: "linear-gradient(to bottom, transparent, rgba(255,255,255,0.1), transparent)" }}></div>
+              <div aria-hidden="true" style={{ position: "absolute", left: 5, top: 0, bottom: 0, width: 2, background: "linear-gradient(to bottom, transparent, rgba(255,255,255,0.1), transparent)" }}></div>
 
               <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
                 <div
+                  aria-hidden="true"
                   style={{
                     position: "absolute",
                     left: 0,
@@ -725,6 +772,7 @@ export default function PortfolioPage() {
 
               <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
                 <div
+                  aria-hidden="true"
                   style={{
                     position: "absolute",
                     left: 0,
@@ -754,6 +802,7 @@ export default function PortfolioPage() {
 
               <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
                 <div
+                  aria-hidden="true"
                   style={{
                     position: "absolute",
                     left: 0,
@@ -783,6 +832,7 @@ export default function PortfolioPage() {
 
               <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
                 <div
+                  aria-hidden="true"
                   style={{
                     position: "absolute",
                     left: 0,
@@ -810,7 +860,7 @@ export default function PortfolioPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
           <section
             id="interests"
@@ -862,13 +912,19 @@ export default function PortfolioPage() {
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "#00f5ff" }}>sys</span>.admin © 2026
           </div>
-          <a className={styles.footerEmail} href={`mailto:${CONTACT_EMAIL}`}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span>{t.footer_email}</span>
-            <strong>{CONTACT_EMAIL}</strong>
-          </a>
+          <div className={styles.footerMeta}>
+            <span className={styles.agentFriendlyBadge}>
+              <span aria-hidden="true">●</span>
+              {t.agent_friendly_badge}
+            </span>
+            <a className={styles.footerEmail} href={`mailto:${CONTACT_EMAIL}`}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>{t.footer_email}</span>
+              <strong>{CONTACT_EMAIL}</strong>
+            </a>
+          </div>
         </div>
       </footer>
     </div>

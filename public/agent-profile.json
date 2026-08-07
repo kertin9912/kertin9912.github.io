@@ -1,0 +1,60 @@
+{
+  "name": "Kertin",
+  "url": "https://kertin9912.github.io/",
+  "email": "kkertin1214@gmail.com",
+  "role": "Frontend Engineer",
+  "agentFriendly": true,
+  "agentFriendlyStatement": "This is an agent-friendly website.",
+  "summary": "Frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security.",
+  "skills": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Vue",
+    "Frontend architecture",
+    "Performance tuning",
+    "AI agent integration",
+    "Web security"
+  ],
+  "projects": [
+    {
+      "name": "Zeact",
+      "status": "active",
+      "description": "React performance primitives for virtual chat, selective market-data subscriptions, real-time charts, live media, and frame-scheduled state.",
+      "source": "https://github.com/Jiupeidun/Zeact",
+      "demo": "https://jiupeidun.github.io/Zeact/"
+    },
+    {
+      "name": "Rivo",
+      "status": "active",
+      "description": "AI agent engineering lab for ReAct, plan-and-execute, multi-agent collaboration, A2A, MCP, persistent memory, and RAG.",
+      "source": "https://github.com/Jiupeidun/Rivo"
+    },
+    {
+      "name": "FrontGuard",
+      "status": "designing",
+      "description": "Planned frontend security scanner for security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks."
+    }
+  ],
+  "experience": [
+    {
+      "organization": "Meituan",
+      "period": "2024-2026",
+      "title": "Software Engineer"
+    },
+    {
+      "organization": "Trip.com",
+      "period": "2022-11 to 2023-01",
+      "title": "Intern"
+    },
+    {
+      "organization": "SAP Shanghai",
+      "period": "2022-07 to 2022-08",
+      "title": "Intern"
+    },
+    {
+      "organization": "East China Normal University",
+      "period": "2017-2024"
+    }
+  ]
+}

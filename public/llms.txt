@@ -1,0 +1,25 @@
+# Kertin
+
+Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security.
+
+This is an agent-friendly website.
+
+## Primary Pages
+
+- Portfolio: https://kertin9912.github.io/
+- Machine-readable profile: https://kertin9912.github.io/agent-profile.json
+- Resume: https://kertin9912.github.io/kertin.pdf
+
+## Contact
+
+- Email: kkertin1214@gmail.com
+
+## Projects
+
+- Zeact: React performance primitives for high-frequency UI scenarios. Source: https://github.com/Jiupeidun/Zeact
+- Rivo: AI agent engineering lab covering ReAct, planning, multi-agent collaboration, MCP, persistent memory, and RAG. Source: https://github.com/Jiupeidun/Rivo
+- FrontGuard: Planned frontend security scanner for browser security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks.
+
+## Interests
+
+Kertin is interested in sports, investing, and macroeconomic research. Investment and macro notes are published on WeChat as @Fring的笔记.
