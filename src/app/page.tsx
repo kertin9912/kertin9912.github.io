@@ -22,6 +22,7 @@ const AI_SKILLS = ["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pi
 const ARCHITECTURE_SKILLS = ["Micro-frontends", "CI/CD Pipelines", "Performance Tuning", "System Design"] as const;
 const ZEACT_TAGS = ["React 18", "TypeScript", "Canvas", "Vitest"] as const;
 const RIVO_TAGS = ["Python", "Multi-Agent", "MCP", "A2A", "RAG"] as const;
+const FRONTGUARD_TAGS = ["Web Security", "Playwright", "CSP", "XSS", "Security Headers"] as const;
 const SPORTS_TAGS = {
   en: ["Basketball", "Football", "Tennis"],
   cn: ["篮球", "足球", "网球"],
@@ -54,8 +55,9 @@ const i18nData = {
     skill_arch: "Architecture",
     projects_eyebrow: "Selected Builds",
     projects_title: "Personal Projects",
-    projects_intro: "Independent systems built to turn performance and agent engineering ideas into working software.",
+    projects_intro: "Independent systems built to turn performance, agent engineering, and Web security ideas into working software.",
     project_status: "Active",
+    project_planned_status: "Designing",
     project_source: "Source Code",
     project_demo: "Live Demo",
     zeact_kind: "React Performance System",
@@ -64,6 +66,9 @@ const i18nData = {
     rivo_kind: "AI Agent Engineering Lab",
     rivo_desc:
       "A modular AI agent engineering lab for ReAct, plan-and-execute, multi-agent collaboration, A2A, MCP, persistent memory, and RAG.",
+    frontguard_kind: "Frontend Security Scanner",
+    frontguard_desc:
+      "A planned scanner for modern frontend apps. It will audit security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks.",
     interests_eyebrow: "Off the Clock",
     interests_title: "Beyond Code",
     interests_intro: "When I'm away from the editor, I'm usually playing sports or reading about markets.",
@@ -122,8 +127,9 @@ const i18nData = {
     skill_arch: "架构设计",
     projects_eyebrow: "自己写的",
     projects_title: "个人项目",
-    projects_intro: "我自己做的一些东西，主要围绕前端性能和 AI Agent。代码都在 GitHub。",
+    projects_intro: "我自己做的一些东西，主要围绕前端性能、AI Agent 和 Web 安全。代码都在 GitHub。",
     project_status: "还在更新",
+    project_planned_status: "设计中",
     project_source: "查看源码",
     project_demo: "在线演示",
     zeact_kind: "React 性能工具",
@@ -132,6 +138,9 @@ const i18nData = {
     rivo_kind: "AI Agent 实验项目",
     rivo_desc:
       "我用 Rivo 拆解 AI Agent 的工程问题。ReAct、任务规划、多 Agent 协作、A2A、MCP、记忆和 RAG 都有可运行的实现，方便边跑边看。",
+    frontguard_kind: "前端安全巡检工具",
+    frontguard_desc:
+      "FrontGuard 是我准备做的前端安全项目，会从开发者视角检查安全响应头、CSP、第三方脚本、Source Map 暴露、Cookie 策略和常见 DOM 安全风险。",
     interests_eyebrow: "工作之外",
     interests_title: "我平时还会做什么",
     interests_intro: "离开电脑以后，我通常在运动，或者看市场和宏观数据。",
@@ -643,6 +652,17 @@ export default function PortfolioPage() {
                 variant="rivo"
                 sourceHref="https://github.com/Jiupeidun/Rivo"
                 sourceLabel={t.project_source}
+                demoLabel={t.project_demo}
+              />
+              <ProjectCard
+                index="03"
+                name="FrontGuard"
+                kind={t.frontguard_kind}
+                description={t.frontguard_desc}
+                status={t.project_planned_status}
+                tags={FRONTGUARD_TAGS}
+                accent="#22c55e"
+                variant="frontguard"
                 demoLabel={t.project_demo}
               />
             </div>

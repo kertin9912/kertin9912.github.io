@@ -278,7 +278,7 @@ const RIVO_NODES = [
   { x: 372, y: 75, label: "OUT", radius: 24 },
 ] as const;
 
-function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo"; accent: string }) {
+function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "frontguard"; accent: string }) {
   if (variant === "zeact") {
     return (
       <svg viewBox="0 0 420 150" role="img" aria-label="Real-time data waveform preview">
@@ -300,6 +300,31 @@ function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo"; accent:
         ))}
         <rect x="18" y="18" width="80" height="22" rx="5" fill="rgba(0,245,255,0.08)" stroke="rgba(0,245,255,0.28)" />
         <text x="31" y="33" fill={accent} fontFamily="monospace" fontSize="10">60 FPS</text>
+      </svg>
+    );
+  }
+
+  if (variant === "frontguard") {
+    return (
+      <svg viewBox="0 0 420 150" role="img" aria-label="Frontend security scan preview">
+        <defs>
+          <linearGradient id="frontguard-shield" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#22c55e" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#00f5ff" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path d="M210 22 272 43v39c0 35-22 58-62 72-40-14-62-37-62-72V43Z" fill="rgba(34,197,94,0.08)" stroke="url(#frontguard-shield)" strokeWidth="2" />
+        <path d="m185 82 18 18 36-43" fill="none" stroke={accent} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <g fontFamily="monospace" fontSize="10">
+          <rect x="28" y="32" width="98" height="24" rx="6" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.35)" />
+          <text x="44" y="48" fill="#86efac">CSP OK</text>
+          <rect x="28" y="82" width="118" height="24" rx="6" fill="rgba(0,245,255,0.07)" stroke="rgba(0,245,255,0.28)" />
+          <text x="43" y="98" fill="#67e8f9">HEADERS</text>
+          <rect x="286" y="32" width="106" height="24" rx="6" fill="rgba(250,204,21,0.08)" stroke="rgba(250,204,21,0.35)" />
+          <text x="302" y="48" fill="#fde68a">3P SCRIPTS</text>
+          <rect x="286" y="82" width="98" height="24" rx="6" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.35)" />
+          <text x="302" y="98" fill="#fca5a5">XSS RISK</text>
+        </g>
       </svg>
     );
   }
@@ -336,9 +361,9 @@ type ProjectCardProps = {
   status: string;
   tags: readonly string[];
   accent: string;
-  variant: "zeact" | "rivo";
-  sourceHref: string;
-  sourceLabel: string;
+  variant: "zeact" | "rivo" | "frontguard";
+  sourceHref?: string;
+  sourceLabel?: string;
   demoHref?: string;
   demoLabel: string;
 };
@@ -358,22 +383,26 @@ export function ProjectCard({ index, name, kind, description, status, tags, acce
         <div className={styles.techList} aria-label={`${name} technology stack`}>
           {tags.map((tag) => <span className={styles.techTag} key={tag}>{tag}</span>)}
         </div>
-        <div className={styles.projectActions}>
-          <a className={styles.projectLink} href={sourceHref} target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" />
-            </svg>
-            {sourceLabel}
-          </a>
-          {demoHref ? (
-            <a className={styles.projectLink} href={demoHref} target="_blank" rel="noreferrer">
-              {demoLabel}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m7 17 10-10M7 7h10v10" />
-              </svg>
-            </a>
-          ) : null}
-        </div>
+        {sourceHref || demoHref ? (
+          <div className={styles.projectActions}>
+            {sourceHref && sourceLabel ? (
+              <a className={styles.projectLink} href={sourceHref} target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" />
+                </svg>
+                {sourceLabel}
+              </a>
+            ) : null}
+            {demoHref ? (
+              <a className={styles.projectLink} href={demoHref} target="_blank" rel="noreferrer">
+                {demoLabel}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m7 17 10-10M7 7h10v10" />
+                </svg>
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </article>
   );
