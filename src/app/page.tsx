@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { InterestCard, ProjectCard, SkillTag, TypeWriter } from "./portfolio-components";
+import { GitHubStatusCard, InterestCard, ProjectCard, SkillTag, TypeWriter } from "./portfolio-components";
 import styles from "./page.module.css";
 
 const RESUME_HREF = {
@@ -10,10 +10,11 @@ const RESUME_HREF = {
 } as const;
 
 const FRING_WECHAT_ARTICLE_URL = "https://mp.weixin.qq.com/s/uoaOOfi1jBAUDsUqAXEN9w";
+const CONTACT_EMAIL = "kkertin1214@gmail.com";
 
 const typewriterData = {
-  en: ["a Frontend Architect", "an AI Integration Expert", "an Open Source Builder"],
-  cn: ["前端工程师", "AI 应用开发者", "开源项目作者"],
+  en: ["Kertin", "a Frontend Architect", "an AI Integration Expert", "an Open Source Builder"],
+  cn: ["Kertin", "前端工程师", "AI 应用开发者", "开源项目作者"],
 } as const;
 
 const FRONTEND_SKILLS = ["React/Next.js", "Vue 3/Nuxt", "TypeScript", "Tailwind CSS", "WebGL/Three.js"] as const;
@@ -33,7 +34,7 @@ const i18nData = {
     nav_skills: "Skills",
     nav_projects: "Projects",
     nav_interests: "Beyond",
-    nav_contact: "Initialize",
+    nav_contact: "Contact",
     hero_boot: "System.boot()",
     hero_loaded: "Core modules loaded",
     hero_query: "Querying identity profile...",
@@ -42,8 +43,11 @@ const i18nData = {
       "Bridging the gap between cutting-edge AI models and exceptional user interfaces. Specializing in high-performance web applications and intelligent agent integrations.",
     hero_btn_repo: "View Git Graph",
     hero_btn_resume: "Resume.pdf",
-    status_title: "Status",
-    status_metrics: "System metrics nominal",
+    status_title: "GitHub Activity",
+    status_latest_commit: "Latest commit",
+    status_loading: "Fetching the latest commit...",
+    status_unavailable: "GitHub is temporarily unavailable.",
+    status_repository: "Repository",
     skills_title: "Tech Stack & Capabilities",
     skill_frontend: "Frontend Core",
     skill_ai: "AI Integration",
@@ -82,7 +86,15 @@ const i18nData = {
     exp_job2_org: "@ Shanghai",
     exp_job2_desc:
       "Bachelor's and master's in computer-related majors. Strong CS fundamentals and engineering training.",
-    footer_status: "System Status: ",
+    exp_job3_title: "Intern",
+    exp_job3_period: "2022.11 - 2023.01",
+    exp_job3_org: "@ Trip.com",
+    exp_job3_desc: "Internship experience at Trip.com.",
+    exp_job4_title: "Intern",
+    exp_job4_period: "2022.07 - 2022.08",
+    exp_job4_org: "@ SAP Shanghai",
+    exp_job4_desc: "Internship experience at SAP in Shanghai.",
+    footer_email: "Email",
   },
   cn: {
     nav_brand: "管理员",
@@ -90,7 +102,7 @@ const i18nData = {
     nav_skills: "技能",
     nav_projects: "项目",
     nav_interests: "兴趣",
-    nav_contact: "初始化",
+    nav_contact: "联系我",
     hero_boot: "系统.启动()",
     hero_loaded: "核心模块已加载",
     hero_query: "正在查询身份配置...",
@@ -99,8 +111,11 @@ const i18nData = {
       "我主要做前端工程，也在研究怎么把 AI Agent 接进实际产品。平时比较在意性能和交互细节，做出来的东西得先好用。",
     hero_btn_repo: "查看Git提交",
     hero_btn_resume: "个人简历.pdf",
-    status_title: "状态",
-    status_metrics: "系统指标正常",
+    status_title: "GitHub 动态",
+    status_latest_commit: "最近一次提交",
+    status_loading: "正在读取最新提交...",
+    status_unavailable: "暂时无法读取 GitHub 提交。",
+    status_repository: "代码仓库",
     skills_title: "技术栈与能力",
     skill_frontend: "前端核心",
     skill_ai: "AI集成",
@@ -139,7 +154,15 @@ const i18nData = {
     exp_job2_org: "@ 上海",
     exp_job2_desc:
       "在华东师范大学完成计算机相关专业的本科和硕士学习。",
-    footer_status: "系统状态: ",
+    exp_job3_title: "实习生",
+    exp_job3_period: "2022年11月 - 2023年01月",
+    exp_job3_org: "@ 携程",
+    exp_job3_desc: "在携程完成实习。",
+    exp_job4_title: "实习生",
+    exp_job4_period: "2022年07月 - 2022年08月",
+    exp_job4_org: "@ SAP 上海",
+    exp_job4_desc: "在上海 SAP 完成实习。",
+    footer_email: "邮箱",
   },
 };
 
@@ -511,84 +534,16 @@ export default function PortfolioPage() {
         </section>
 
         <div className={styles.bentoGrid}>
-          <div
-            style={{
-              ...CARD_SURFACE,
-              borderRadius: "1rem",
-              padding: "1.5rem",
-              gridColumn: "span 1",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
+          <GitHubStatusCard
+            language={lang}
+            labels={{
+              title: t.status_title,
+              latestCommit: t.status_latest_commit,
+              loading: t.status_loading,
+              unavailable: t.status_unavailable,
+              repository: t.status_repository,
             }}
-          >
-            <div>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
-                <h3
-                  style={{
-                    fontSize: "0.75rem",
-                    fontFamily: "var(--font-mono)",
-                    fontWeight: 700,
-                    letterSpacing: "0.1em",
-                    color: "#a855f7",
-                    textTransform: "uppercase",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <span
-                    className="animate-pulse-slow"
-                    style={{ width: 8, height: 8, borderRadius: "50%", background: "#a855f7", display: "inline-block" }}
-                  ></span>
-                  {t.status_title}
-                </h3>
-              </div>
-              <div
-                style={{
-                  background: "var(--surface-inset)",
-                  borderRadius: "0.5rem",
-                  padding: "0.75rem",
-                  border: "1px solid var(--border-soft)",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.75rem",
-                }}
-              >
-                <p style={{ color: "var(--text-muted)", marginBottom: "0.25rem" }}>Last commit:</p>
-                <p style={{ color: "var(--text-main)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  feat: integrate local LLM inference engine
-                </p>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.75rem" }}>
-                  <span style={{ color: "#94a3b8" }}>2 hrs ago</span>
-                  <span
-                    style={{
-                      color: "#00f5ff",
-                      background: "rgba(0,245,255,0.1)",
-                      padding: "0.125rem 0.5rem",
-                      borderRadius: "0.25rem",
-                      fontSize: "0.625rem",
-                    }}
-                  >
-                    hash: a9f8b4c
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div
-              style={{
-                marginTop: "1rem",
-                paddingTop: "1rem",
-                borderTop: "1px solid var(--border)",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-muted)" }}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 20v-6M6 20V10M18 20V4"></path>
-                </svg>
-                {t.status_metrics}
-              </div>
-            </div>
-          </div>
+          />
 
           <div id="skills" style={{ ...CARD_SURFACE, borderRadius: "1rem", padding: "1.5rem", gridColumn: "span 3" }}>
             <h3 style={{ fontSize: "0.75rem", fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.1em", color: "#00f5ff", textTransform: "uppercase", marginBottom: "1.5rem" }}>
@@ -769,6 +724,64 @@ export default function PortfolioPage() {
                   style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", borderStyle: "solid", borderWidth: 1 }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.exp_job3_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>{t.exp_job3_period}</span>
+                  </div>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>{t.exp_job3_org}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job3_desc}</p>
+                </div>
+              </div>
+
+              <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 4,
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                    border: "1px solid #64748b",
+                    background: "var(--page-bg)",
+                    flexShrink: 0,
+                    zIndex: 1,
+                    transition: "border-color 0.2s",
+                  }}
+                ></div>
+                <div
+                  className={styles.experienceEntry}
+                  style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", borderStyle: "solid", borderWidth: 1 }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.exp_job4_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>{t.exp_job4_period}</span>
+                  </div>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>{t.exp_job4_org}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job4_desc}</p>
+                </div>
+              </div>
+
+              <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 4,
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                    border: "1px solid #64748b",
+                    background: "var(--page-bg)",
+                    flexShrink: 0,
+                    zIndex: 1,
+                    transition: "border-color 0.2s",
+                  }}
+                ></div>
+                <div
+                  className={styles.experienceEntry}
+                  style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", borderStyle: "solid", borderWidth: 1 }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
                     <h4 style={{ fontWeight: 700, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.exp_job2_title}</h4>
                     <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>{t.exp_job2_period}</span>
                   </div>
@@ -825,14 +838,17 @@ export default function PortfolioPage() {
           zIndex: 10,
         }}
       >
-        <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 1.5rem", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
+        <div className={styles.footerInner}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "#00f5ff" }}>sys</span>.admin © 2026
           </div>
-          <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
-            {t.footer_status}
-            <span style={{ color: "#22c55e" }}>Online</span>
-          </div>
+          <a className={styles.footerEmail} href={`mailto:${CONTACT_EMAIL}`}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{t.footer_email}</span>
+            <strong>{CONTACT_EMAIL}</strong>
+          </a>
         </div>
       </footer>
     </div>

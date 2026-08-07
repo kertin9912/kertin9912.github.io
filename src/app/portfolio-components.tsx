@@ -3,6 +3,135 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./page.module.css";
 
+const GITHUB_REPOSITORY = "kertin9912/kertin9912.github.io";
+const GITHUB_REPOSITORY_URL = `https://github.com/${GITHUB_REPOSITORY}`;
+const GITHUB_LATEST_COMMIT_API = `https://api.github.com/repos/${GITHUB_REPOSITORY}/commits?per_page=1`;
+
+type GitHubCommit = {
+  date: string;
+  message: string;
+  sha: string;
+  url: string;
+};
+
+type GitHubCommitResponse = {
+  commit: {
+    author: { date: string | null };
+    committer: { date: string | null };
+    message: string;
+  };
+  html_url: string;
+  sha: string;
+};
+
+let latestCommitRequest: Promise<GitHubCommit> | null = null;
+
+function fetchLatestCommit() {
+  if (latestCommitRequest) return latestCommitRequest;
+
+  latestCommitRequest = fetch(GITHUB_LATEST_COMMIT_API, {
+    headers: { Accept: "application/vnd.github+json" },
+  })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+
+      const commits = (await response.json()) as GitHubCommitResponse[];
+      const latestCommit = commits[0];
+      const date = latestCommit?.commit.author.date ?? latestCommit?.commit.committer.date;
+
+      if (!latestCommit || !date) throw new Error("Latest GitHub commit is unavailable");
+
+      return {
+        date,
+        message: latestCommit.commit.message.split("\n", 1)[0],
+        sha: latestCommit.sha,
+        url: latestCommit.html_url,
+      };
+    })
+    .catch((error) => {
+      latestCommitRequest = null;
+      throw error;
+    });
+
+  return latestCommitRequest;
+}
+
+type GitHubStatusCardProps = {
+  language: "en" | "cn";
+  labels: {
+    title: string;
+    latestCommit: string;
+    loading: string;
+    unavailable: string;
+    repository: string;
+  };
+};
+
+export function GitHubStatusCard({ language, labels }: GitHubStatusCardProps) {
+  const [commit, setCommit] = useState<GitHubCommit | null>(null);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    let isActive = true;
+
+    fetchLatestCommit()
+      .then((latestCommit) => {
+        if (isActive) setCommit(latestCommit);
+      })
+      .catch(() => {
+        if (isActive) setHasError(true);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  const formattedDate = commit
+    ? new Intl.DateTimeFormat(language === "cn" ? "zh-CN" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(commit.date))
+    : null;
+
+  return (
+    <article className={styles.statusCard}>
+      <h3 className={styles.statusHeading}>
+        <span className={styles.statusPulse} aria-hidden="true" />
+        {labels.title}
+      </h3>
+
+      <div className={styles.statusCommitPanel} aria-live="polite">
+        {commit ? (
+          <>
+            <p className={styles.statusLabel}>{labels.latestCommit}</p>
+            <a className={styles.statusCommitMessage} href={commit.url} target="_blank" rel="noopener noreferrer">
+              {commit.message}
+            </a>
+            <div className={styles.statusCommitMeta}>
+              <time dateTime={commit.date}>{formattedDate}</time>
+              <code>hash: {commit.sha.slice(0, 7)}</code>
+            </div>
+          </>
+        ) : (
+          <p className={styles.statusLoading}>{hasError ? labels.unavailable : labels.loading}</p>
+        )}
+      </div>
+
+      <a className={styles.statusRepository} href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 18c-4 1.2-4-2-5-2.5M13 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.7-1.4 5.7-6.2A4.8 4.8 0 0 0 17 6c.1-.3.5-1.6-.1-3.2 0 0-1-.3-3.4 1.2a11.8 11.8 0 0 0-6.1 0C5 2.5 4 2.8 4 2.8 3.4 4.4 3.8 5.7 3.9 6a4.8 4.8 0 0 0-1.2 3.3c0 4.8 2.9 5.9 5.7 6.2-.5.5-.6 1-.5 2V21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span>{labels.repository}</span>
+        <strong>{GITHUB_REPOSITORY}</strong>
+      </a>
+    </article>
+  );
+}
+
 type TypewriterState = {
   isDeleting: boolean;
   wordIndex: number;
