@@ -18,7 +18,7 @@ This is an agent-friendly website.
 
 - Zeact: React performance primitives for high-frequency UI scenarios. Source: https://github.com/Jiupeidun/Zeact
 - Rivo: AI agent engineering lab covering ReAct, planning, multi-agent collaboration, MCP, persistent memory, and RAG. Source: https://github.com/Jiupeidun/Rivo
-- FrontGuard: Planned frontend security scanner for browser security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks.
+- Safeguard: Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure. Source: https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension Overview: https://kertin9912.github.io/safeguard
 
 ## Interests
 

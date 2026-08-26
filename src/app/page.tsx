@@ -22,7 +22,7 @@ const AI_SKILLS = ["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pi
 const ARCHITECTURE_SKILLS = ["Micro-frontends", "CI/CD Pipelines", "Performance Tuning", "System Design"] as const;
 const ZEACT_TAGS = ["React 18", "TypeScript", "Canvas", "Vitest"] as const;
 const RIVO_TAGS = ["Python", "Multi-Agent", "MCP", "A2A", "RAG"] as const;
-const FRONTGUARD_TAGS = ["Web Security", "Playwright", "CSP", "XSS", "Security Headers"] as const;
+const SAFEGUARD_TAGS = ["Chrome Extension", "Web Security", "CSP", "XSS", "Headers"] as const;
 const SPORTS_TAGS = {
   en: ["Basketball", "Football", "Tennis"],
   cn: ["篮球", "足球", "网球"],
@@ -69,9 +69,9 @@ const i18nData = {
     rivo_kind: "AI Agent Engineering Lab",
     rivo_desc:
       "A modular AI agent engineering lab for ReAct, plan-and-execute, multi-agent collaboration, A2A, MCP, persistent memory, and RAG.",
-    frontguard_kind: "Frontend Security Scanner",
-    frontguard_desc:
-      "A planned scanner for modern frontend apps. It will audit security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks.",
+    safeguard_kind: "Browser Security Extension",
+    safeguard_desc:
+      "A Chrome extension that audits the active tab for security headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, and cookie policy signals.",
     interests_eyebrow: "Off the Clock",
     interests_title: "Beyond Code",
     interests_intro: "When I'm away from the editor, I'm usually playing sports or reading about markets.",
@@ -86,7 +86,13 @@ const i18nData = {
     wechat_hint: "Read a recent article on WeChat",
     exp_title: "Experience Log",
     exp_view_all: "View Full Log",
+    exp_job0_title: "Software Engineer",
+    exp_job0_period: "2026.08 - Present",
+    exp_job0_org: "@ Baidu",
+    exp_job0_desc: "Currently working as a Software Engineer at Baidu.",
     exp_job1_title: "Software Engineer",
+    exp_job1_period: "2024.07 - 2026.06",
+    exp_job1_org: "@ Meituan",
     exp_job1_desc:
       "Owned frontend architecture, performance, and stability for Meituan's medical-aesthetics live-commerce products across WeChat Mini Programs, React Native, and React SaaS.",
     exp_job2_title: "East China Normal University",
@@ -106,7 +112,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent-readable profile summary",
     agent_summary_body:
-      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, and planned FrontGuard.",
+      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, and Safeguard.",
   },
   cn: {
     nav_brand: "管理员",
@@ -148,9 +154,9 @@ const i18nData = {
     rivo_kind: "AI Agent 实验项目",
     rivo_desc:
       "我用 Rivo 拆解 AI Agent 的工程问题。ReAct、任务规划、多 Agent 协作、A2A、MCP、记忆和 RAG 都有可运行的实现，方便边跑边看。",
-    frontguard_kind: "前端安全巡检工具",
-    frontguard_desc:
-      "FrontGuard 是我准备做的前端安全项目，会从开发者视角检查安全响应头、CSP、第三方脚本、Source Map 暴露、Cookie 策略和常见 DOM 安全风险。",
+    safeguard_kind: "浏览器安全插件",
+    safeguard_desc:
+      "Safeguard 是一个 Chrome 浏览器插件，会在当前页面里检查安全响应头、CSP、第三方脚本、混合内容、危险 DOM 写法、iframe sandbox 和 Cookie 策略线索。",
     interests_eyebrow: "工作之外",
     interests_title: "我平时还会做什么",
     interests_intro: "离开电脑以后，我通常在运动，或者看市场和宏观数据。",
@@ -165,7 +171,13 @@ const i18nData = {
     wechat_hint: "读一篇最近的文章",
     exp_title: "经验日志",
     exp_view_all: "查看完整日志",
+    exp_job0_title: "软件工程师",
+    exp_job0_period: "2026年08月 - 至今",
+    exp_job0_org: "@ 百度",
+    exp_job0_desc: "目前在百度担任软件工程师。",
     exp_job1_title: "软件工程师",
+    exp_job1_period: "2024年07月 - 2026年06月",
+    exp_job1_org: "@ 美团",
     exp_job1_desc:
       "在美团医美业务负责私域直播产品的前端架构、性能与稳定性治理，覆盖微信小程序、React Native 和 React SaaS。",
     exp_job2_title: "华东师范大学",
@@ -185,7 +197,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent 可读的个人信息摘要",
     agent_summary_body:
-      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo，以及计划中的 FrontGuard。",
+      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo 和 Safeguard。",
   },
 };
 
@@ -486,7 +498,7 @@ export default function PortfolioPage() {
           <ul>
             <li>Email: {CONTACT_EMAIL}</li>
             <li>Resume: {RESUME_HREF[lang]}</li>
-            <li>Projects: Zeact, Rivo, FrontGuard</li>
+            <li>Projects: Zeact, Rivo, Safeguard</li>
             <li>Machine-readable files: /llms.txt and /agent-profile.json</li>
           </ul>
         </section>
@@ -702,13 +714,16 @@ export default function PortfolioPage() {
               />
               <ProjectCard
                 index="03"
-                name="FrontGuard"
-                kind={t.frontguard_kind}
-                description={t.frontguard_desc}
-                status={t.project_planned_status}
-                tags={FRONTGUARD_TAGS}
+                name="Safeguard"
+                kind={t.safeguard_kind}
+                description={t.safeguard_desc}
+                status={t.project_status}
+                tags={SAFEGUARD_TAGS}
                 accent="#22c55e"
-                variant="frontguard"
+                variant="safeguard"
+                sourceHref="https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension"
+                sourceLabel={t.project_source}
+                demoHref="/safeguard"
                 demoLabel={t.project_demo}
               />
             </div>
@@ -762,10 +777,40 @@ export default function PortfolioPage() {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
-                    <h4 style={{ fontWeight: 700, color: "var(--text-main)", fontSize: "0.875rem" }}>{t.exp_job1_title}</h4>
-                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "#3b82f6", background: "rgba(59,130,246,0.1)", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>2024 - 2026</span>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-main)", fontSize: "0.875rem" }}>{t.exp_job0_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "#3b82f6", background: "rgba(59,130,246,0.1)", padding: "0.125rem 0.375rem", borderRadius: "0.25rem" }}>{t.exp_job0_period}</span>
                   </div>
-                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>@ Meituan</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>{t.exp_job0_org}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job0_desc}</p>
+                </div>
+              </div>
+
+              <div style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: "1.5rem", paddingLeft: "1.5rem" }}>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 4,
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                    border: "1px solid #64748b",
+                    background: "var(--page-bg)",
+                    flexShrink: 0,
+                    zIndex: 1,
+                    transition: "border-color 0.2s",
+                  }}
+                ></div>
+                <div
+                  className={styles.experienceEntry}
+                  style={{ flex: 1, padding: "1rem", borderRadius: "0.75rem", borderStyle: "solid", borderWidth: 1 }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
+                    <h4 style={{ fontWeight: 700, color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t.exp_job1_title}</h4>
+                    <span style={{ fontSize: "0.625rem", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>{t.exp_job1_period}</span>
+                  </div>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "0.5rem", fontFamily: "var(--font-mono)" }}>{t.exp_job1_org}</p>
                   <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", lineHeight: 1.6 }}>{t.exp_job1_desc}</p>
                 </div>
               </div>

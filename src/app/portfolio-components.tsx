@@ -278,7 +278,7 @@ const RIVO_NODES = [
   { x: 372, y: 75, label: "OUT", radius: 24 },
 ] as const;
 
-function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "frontguard"; accent: string }) {
+function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "safeguard"; accent: string }) {
   if (variant === "zeact") {
     return (
       <svg viewBox="0 0 420 150" role="img" aria-label="Real-time data waveform preview">
@@ -304,16 +304,16 @@ function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "front
     );
   }
 
-  if (variant === "frontguard") {
+  if (variant === "safeguard") {
     return (
       <svg viewBox="0 0 420 150" role="img" aria-label="Frontend security scan preview">
         <defs>
-          <linearGradient id="frontguard-shield" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="safeguard-shield" x1="0" y1="0" x2="1" y2="1">
             <stop stopColor="#22c55e" stopOpacity="0.95" />
             <stop offset="1" stopColor="#00f5ff" stopOpacity="0.55" />
           </linearGradient>
         </defs>
-        <path d="M210 22 272 43v39c0 35-22 58-62 72-40-14-62-37-62-72V43Z" fill="rgba(34,197,94,0.08)" stroke="url(#frontguard-shield)" strokeWidth="2" />
+        <path d="M210 22 272 43v39c0 35-22 58-62 72-40-14-62-37-62-72V43Z" fill="rgba(34,197,94,0.08)" stroke="url(#safeguard-shield)" strokeWidth="2" />
         <path d="m185 82 18 18 36-43" fill="none" stroke={accent} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         <g fontFamily="monospace" fontSize="10">
           <rect x="28" y="32" width="98" height="24" rx="6" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.35)" />
@@ -361,7 +361,7 @@ type ProjectCardProps = {
   status: string;
   tags: readonly string[];
   accent: string;
-  variant: "zeact" | "rivo" | "frontguard";
+  variant: "zeact" | "rivo" | "safeguard";
   sourceHref?: string;
   sourceLabel?: string;
   demoHref?: string;

@@ -31,15 +31,22 @@
       "source": "https://github.com/Jiupeidun/Rivo"
     },
     {
-      "name": "FrontGuard",
-      "status": "designing",
-      "description": "Planned frontend security scanner for security headers, CSP, third-party scripts, exposed source maps, cookie policies, and common DOM security risks."
+      "name": "Safeguard",
+      "status": "active",
+      "description": "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure.",
+      "source": "https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension",
+      "demo": "https://kertin9912.github.io/safeguard"
     }
   ],
   "experience": [
     {
+      "organization": "Baidu",
+      "period": "2026-08 to Present",
+      "title": "Software Engineer"
+    },
+    {
       "organization": "Meituan",
-      "period": "2024-2026",
+      "period": "2024-07 to 2026-06",
       "title": "Software Engineer"
     },
     {

@@ -88,9 +88,12 @@ const structuredData = {
       programmingLanguage: "Python",
     },
     {
-      "@type": "CreativeWork",
-      name: "FrontGuard",
-      description: "Planned frontend security scanner for headers, CSP, third-party scripts, source maps, cookies, and DOM security risks.",
+      "@type": "SoftwareSourceCode",
+      name: "Safeguard",
+      codeRepository: "https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension",
+      url: `${SITE_URL}/safeguard`,
+      description: "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
+      programmingLanguage: "JavaScript",
     },
   ],
 };

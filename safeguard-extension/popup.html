@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safeguard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Safeguard</p>
+          <h1>Active tab review</h1>
+        </div>
+        <div class="score" id="score">--</div>
+      </header>
+
+      <p class="status" id="status">Collecting browser signals...</p>
+
+      <section class="metrics" id="metrics" aria-label="Security metrics"></section>
+
+      <section class="findings" id="findings" aria-label="Security findings"></section>
+    </main>
+
+    <script src="src/rules.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

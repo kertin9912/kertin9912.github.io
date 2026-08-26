@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Safeguard",
+  "version": "0.1.0",
+  "description": "Frontend security review for the active browser tab.",
+  "permissions": ["activeTab", "scripting", "tabs", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Safeguard",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
