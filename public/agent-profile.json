@@ -10,6 +10,8 @@
     "React",
     "Next.js",
     "TypeScript",
+    "Go",
+    "SQLite",
     "Vue",
     "Frontend architecture",
     "Performance tuning",
@@ -36,6 +38,13 @@
       "description": "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure.",
       "source": "https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension",
       "demo": "https://kertin9912.github.io/safeguard"
+    },
+    {
+      "name": "Rewind",
+      "status": "active",
+      "description": "Durable, replayable AI agent runtime in Go. Journals every LLM turn and tool call to SQLite, resumes runs after a crash without repeating completed side effects, and replays them offline.",
+      "source": "https://github.com/kertin9912/kertin9912.github.io/tree/main/rewind",
+      "demo": "https://kertin9912.github.io/rewind"
     }
   ],
   "experience": [

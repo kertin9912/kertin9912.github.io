@@ -278,7 +278,7 @@ const RIVO_NODES = [
   { x: 372, y: 75, label: "OUT", radius: 24 },
 ] as const;
 
-function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "safeguard"; accent: string }) {
+function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "safeguard" | "rewind"; accent: string }) {
   if (variant === "zeact") {
     return (
       <svg viewBox="0 0 420 150" role="img" aria-label="Real-time data waveform preview">
@@ -329,6 +329,47 @@ function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "safeg
     );
   }
 
+  if (variant === "rewind") {
+    return (
+      <svg viewBox="0 0 420 150" role="img" aria-label="Journaled run timeline with a crash and resume preview">
+        <defs>
+          <linearGradient id="rewind-line" x1="0" y1="0" x2="1" y2="0">
+            <stop stopColor="#f59e0b" stopOpacity="0.3" />
+            <stop offset="0.7" stopColor="#f59e0b" />
+            <stop offset="1" stopColor="#fbbf24" stopOpacity="0.8" />
+          </linearGradient>
+        </defs>
+        <rect x="20" y="14" width="124" height="22" rx="5" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.3)" />
+        <text x="32" y="29" fill="#fbbf24" fontFamily="monospace" fontSize="10">SQLITE JOURNAL</text>
+        <text x="402" y="29" fill="#fcd34d" fontFamily="monospace" fontSize="10" textAnchor="end">0 events lost</text>
+
+        <path d="M32 76H388" stroke="url(#rewind-line)" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 5" opacity="0.55" />
+        <path d="M32 76H204" stroke="url(#rewind-line)" strokeWidth="2" strokeLinecap="round" />
+
+        <circle cx="56" cy="76" r="4" fill="#f59e0b" />
+        <circle cx="112" cy="76" r="11" fill="rgba(10,10,15,0.82)" stroke="#f59e0b" strokeWidth="1.5" />
+        <text x="112" y="80" fill="#fde68a" fontFamily="monospace" fontSize="9" textAnchor="middle">LLM</text>
+        <circle cx="166" cy="76" r="11" fill="rgba(10,10,15,0.82)" stroke="#f59e0b" strokeWidth="1.5" />
+        <text x="166" y="80" fill="#fde68a" fontFamily="monospace" fontSize="8" textAnchor="middle">TOOL</text>
+
+        <circle cx="222" cy="76" r="12" fill="rgba(248,113,113,0.1)" stroke="#f87171" strokeWidth="1.5" />
+        <path d="M218 66l5 9-4 1 4 9" fill="none" stroke="#fca5a5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="222" y="54" fill="#fca5a5" fontFamily="monospace" fontSize="9" textAnchor="middle">CRASH</text>
+
+        <circle cx="296" cy="76" r="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" strokeWidth="1.5" />
+        <path d="M292 70l8 6-8 6z" fill="#fbbf24" />
+        <text x="296" y="54" fill="#fcd34d" fontFamily="monospace" fontSize="9" textAnchor="middle">RESUME</text>
+
+        <path d="M222 94C222 128 296 128 296 94" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="4 5" strokeLinecap="round" />
+        <path d="M290 100l6-7 6 7" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+        <circle cx="360" cy="76" r="11" fill="rgba(10,10,15,0.82)" stroke="#fbbf24" strokeWidth="1.5" />
+        <path d="M355 76l4 4 7-8" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="256" y="143" fill="#fcd34d" fontFamily="monospace" fontSize="9" textAnchor="middle">replay · idempotent retry</text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 420 150" role="img" aria-label="Multi-agent execution graph preview">
       <defs>
@@ -361,7 +402,7 @@ type ProjectCardProps = {
   status: string;
   tags: readonly string[];
   accent: string;
-  variant: "zeact" | "rivo" | "safeguard";
+  variant: "zeact" | "rivo" | "safeguard" | "rewind";
   sourceHref?: string;
   sourceLabel?: string;
   demoHref?: string;

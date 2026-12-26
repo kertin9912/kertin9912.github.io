@@ -1,0 +1,38 @@
+name: Rewind Go tests
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "rewind/**"
+      - ".github/workflows/rewind.yml"
+  pull_request:
+    paths:
+      - "rewind/**"
+      - ".github/workflows/rewind.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rewind
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: rewind/go.mod
+          cache-dependency-path: rewind/go.sum
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...

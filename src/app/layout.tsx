@@ -5,7 +5,7 @@ import "./globals.css";
 const SITE_URL = "https://kertin9912.github.io";
 const SITE_TITLE = "Kertin | Frontend Engineer & AI Builder";
 const SITE_DESCRIPTION =
-  "Kertin's personal portfolio covering frontend engineering, AI agent projects, Web security work, experience, resume, and contact information.";
+  "Kertin's personal portfolio covering frontend engineering, Go systems, AI agent projects, Web security work, experience, resume, and contact information.";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -64,6 +64,8 @@ const structuredData = {
     "Next.js",
     "TypeScript",
     "AI agents",
+    "Go",
+    "Durable execution",
     "Web performance",
     "Web security",
   ],
@@ -94,6 +96,14 @@ const structuredData = {
       url: `${SITE_URL}/safeguard`,
       description: "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
       programmingLanguage: "JavaScript",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Rewind",
+      codeRepository: "https://github.com/kertin9912/kertin9912.github.io/tree/main/rewind",
+      url: `${SITE_URL}/rewind`,
+      description: "Durable, replayable AI agent runtime in Go that journals every LLM and tool step to SQLite, resumes after crashes without repeating completed side effects, and replays runs offline.",
+      programmingLanguage: "Go",
     },
   ],
 };

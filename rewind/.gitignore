@@ -1,0 +1,5 @@
+/bin/
+/rewind
+*.db
+*.db-shm
+*.db-wal

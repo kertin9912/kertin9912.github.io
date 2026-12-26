@@ -23,6 +23,7 @@ const ARCHITECTURE_SKILLS = ["Micro-frontends", "CI/CD Pipelines", "Performance 
 const ZEACT_TAGS = ["React 18", "TypeScript", "Canvas", "Vitest"] as const;
 const RIVO_TAGS = ["Python", "Multi-Agent", "MCP", "A2A", "RAG"] as const;
 const SAFEGUARD_TAGS = ["Chrome Extension", "Web Security", "CSP", "XSS", "Headers"] as const;
+const REWIND_TAGS = ["Go", "SQLite", "AI Agents", "Durable Execution"] as const;
 const SPORTS_TAGS = {
   en: ["Basketball", "Football", "Tennis"],
   cn: ["篮球", "足球", "网球"],
@@ -58,7 +59,7 @@ const i18nData = {
     skill_arch: "Architecture",
     projects_eyebrow: "Selected Builds",
     projects_title: "Personal Projects",
-    projects_intro: "Independent systems built to turn performance, agent engineering, and Web security ideas into working software.",
+    projects_intro: "Independent systems built to turn performance, agent engineering, reliability, and Web security ideas into working software.",
     project_status: "Active",
     project_planned_status: "Designing",
     project_source: "Source Code",
@@ -72,6 +73,9 @@ const i18nData = {
     safeguard_kind: "Browser Security Extension",
     safeguard_desc:
       "A Chrome extension that audits the active tab for security headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, and cookie policy signals.",
+    rewind_kind: "Durable Agent Runtime",
+    rewind_desc:
+      "A small Go runtime that journals every LLM and tool step to SQLite, resumes a run after a crash without repeating side effects, and replays it offline.",
     interests_eyebrow: "Off the Clock",
     interests_title: "Beyond Code",
     interests_intro: "When I'm away from the editor, I'm usually playing sports or reading about markets.",
@@ -112,7 +116,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent-readable profile summary",
     agent_summary_body:
-      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, and Safeguard.",
+      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, Safeguard, and Rewind, a durable Go agent runtime.",
   },
   cn: {
     nav_brand: "管理员",
@@ -143,7 +147,7 @@ const i18nData = {
     skill_arch: "架构设计",
     projects_eyebrow: "自己写的",
     projects_title: "个人项目",
-    projects_intro: "我自己做的一些东西，主要围绕前端性能、AI Agent 和 Web 安全。代码都在 GitHub。",
+    projects_intro: "我自己做的一些东西，主要围绕前端性能、AI Agent、运行可靠性和 Web 安全。代码都在 GitHub。",
     project_status: "还在更新",
     project_planned_status: "设计中",
     project_source: "查看源码",
@@ -157,6 +161,9 @@ const i18nData = {
     safeguard_kind: "浏览器安全插件",
     safeguard_desc:
       "Safeguard 是一个 Chrome 浏览器插件，会在当前页面里检查安全响应头、CSP、第三方脚本、混合内容、危险 DOM 写法、iframe sandbox 和 Cookie 策略线索。",
+    rewind_kind: "可恢复的 Agent 运行时",
+    rewind_desc:
+      "用 Go 写的一个小型 Agent 运行时：把每次 LLM 调用和工具执行写进 SQLite 日志，进程崩溃后能接着跑且不重复副作用，也能离线回放整次运行。",
     interests_eyebrow: "工作之外",
     interests_title: "我平时还会做什么",
     interests_intro: "离开电脑以后，我通常在运动，或者看市场和宏观数据。",
@@ -197,7 +204,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent 可读的个人信息摘要",
     agent_summary_body:
-      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo 和 Safeguard。",
+      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo、Safeguard，以及可恢复的 Go Agent 运行时 Rewind。",
   },
 };
 
@@ -498,7 +505,7 @@ export default function PortfolioPage() {
           <ul>
             <li>Email: {CONTACT_EMAIL}</li>
             <li>Resume: {RESUME_HREF[lang]}</li>
-            <li>Projects: Zeact, Rivo, Safeguard</li>
+            <li>Projects: Zeact, Rivo, Safeguard, Rewind</li>
             <li>Machine-readable files: /llms.txt and /agent-profile.json</li>
           </ul>
         </section>
@@ -724,6 +731,20 @@ export default function PortfolioPage() {
                 sourceHref="https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension"
                 sourceLabel={t.project_source}
                 demoHref="/safeguard"
+                demoLabel={t.project_demo}
+              />
+              <ProjectCard
+                index="04"
+                name="Rewind"
+                kind={t.rewind_kind}
+                description={t.rewind_desc}
+                status={t.project_status}
+                tags={REWIND_TAGS}
+                accent="#f59e0b"
+                variant="rewind"
+                sourceHref="https://github.com/kertin9912/kertin9912.github.io/tree/main/rewind"
+                sourceLabel={t.project_source}
+                demoHref="/rewind"
                 demoLabel={t.project_demo}
               />
             </div>

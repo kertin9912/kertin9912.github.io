@@ -1,6 +1,6 @@
 # Kertin
 
-Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security.
+Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, Go systems, and frontend security.
 
 This is an agent-friendly website.
 
@@ -9,6 +9,7 @@ This is an agent-friendly website.
 - Portfolio: https://kertin9912.github.io/
 - Machine-readable profile: https://kertin9912.github.io/agent-profile.json
 - Resume: https://kertin9912.github.io/kertin.pdf
+- Rewind overview: https://kertin9912.github.io/rewind
 
 ## Contact
 
@@ -19,6 +20,7 @@ This is an agent-friendly website.
 - Zeact: React performance primitives for high-frequency UI scenarios. Source: https://github.com/Jiupeidun/Zeact
 - Rivo: AI agent engineering lab covering ReAct, planning, multi-agent collaboration, MCP, persistent memory, and RAG. Source: https://github.com/Jiupeidun/Rivo
 - Safeguard: Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure. Source: https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension Overview: https://kertin9912.github.io/safeguard
+- Rewind: Durable, replayable AI agent runtime in Go. Journals every LLM turn and tool call to SQLite, resumes runs after a crash without repeating completed side effects, and replays them offline. Source: https://github.com/kertin9912/kertin9912.github.io/tree/main/rewind Overview: https://kertin9912.github.io/rewind
 
 ## Interests
 
