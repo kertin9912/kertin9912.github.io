@@ -3,9 +3,9 @@ import { Fira_Code, Inter } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://kertin9912.github.io";
-const SITE_TITLE = "Kertin | Frontend Engineer & AI Builder";
+const SITE_TITLE = "Kertin | AI 全栈工程师";
 const SITE_DESCRIPTION =
-  "Kertin's personal portfolio covering frontend engineering, Go systems, AI agent projects, Web security work, experience, resume, and contact information.";
+  "Kertin's personal portfolio covering AI full-stack engineering, Go backend services, AI agent projects, Web security work, experience, resume, and contact information.";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -57,14 +57,22 @@ const structuredData = {
   name: "Kertin",
   url: SITE_URL,
   email: "mailto:kkertin1214@gmail.com",
-  jobTitle: "Frontend Engineer",
+  jobTitle: "AI 全栈工程师",
   knowsAbout: [
-    "Frontend engineering",
+    "AI engineering",
+    "Full-stack engineering",
+    "AI agents",
+    "Go",
+    "Gin",
+    "Echo",
+    "Fiber",
+    "GORM",
+    "go-zero",
+    "Kratos",
     "React",
     "Next.js",
     "TypeScript",
-    "AI agents",
-    "Go",
+    "SQLite",
     "Durable execution",
     "Web performance",
     "Web security",
@@ -94,7 +102,7 @@ const structuredData = {
       name: "Safeguard",
       codeRepository: "https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension",
       url: `${SITE_URL}/safeguard`,
-      description: "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
+      description: "Chrome extension for active-tab web security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
       programmingLanguage: "JavaScript",
     },
     {

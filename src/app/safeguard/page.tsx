@@ -5,7 +5,7 @@ import styles from "./safeguard.module.css";
 export const metadata: Metadata = {
   title: "Safeguard | Browser Security Extension",
   description:
-    "Safeguard is a Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
+    "Safeguard is a Chrome extension for active-tab web security review, covering response headers, CSP, third-party scripts, mixed content, cookies, and DOM security risks.",
   alternates: {
     canonical: "/safeguard",
   },
@@ -21,7 +21,7 @@ export default function SafeguardPage() {
         <p className={styles.eyebrow}>Browser Extension Project</p>
         <h1>Safeguard</h1>
         <p className={styles.lede}>
-          Safeguard is a Chrome/Chromium extension for frontend security review. It inspects the active tab from inside the browser, combines DOM signals with captured response headers, and produces an actionable report without sending page data to a remote service.
+          Safeguard is a Chrome/Chromium extension for web security review. It inspects the active tab from inside the browser, combines DOM signals with captured response headers, and produces an actionable report without sending page data to a remote service.
         </p>
         <div className={styles.actions}>
           <a href="https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension" target="_blank" rel="noopener noreferrer">

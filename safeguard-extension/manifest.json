@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Safeguard",
   "version": "0.1.0",
-  "description": "Frontend security review for the active browser tab.",
+  "description": "Web security review for the active browser tab.",
   "permissions": ["activeTab", "scripting", "tabs", "webRequest"],
   "host_permissions": ["<all_urls>"],
   "background": {

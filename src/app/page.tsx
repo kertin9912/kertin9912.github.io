@@ -13,13 +13,14 @@ const FRING_WECHAT_ARTICLE_URL = "https://mp.weixin.qq.com/s/uoaOOfi1jBAUDsUqAXE
 const CONTACT_EMAIL = "kkertin1214@gmail.com";
 
 const typewriterData = {
-  en: ["Kertin", "a Frontend Architect", "an AI Integration Expert", "an Open Source Builder"],
-  cn: ["Kertin", "前端工程师", "AI 应用开发者", "开源项目作者"],
+  en: ["Kertin", "an AI Full-Stack Engineer", "an AI Agent Developer", "an Open Source Builder"],
+  cn: ["Kertin", "AI 全栈工程师", "AI Agent 开发者", "开源项目作者"],
 } as const;
 
-const FRONTEND_SKILLS = ["React/Next.js", "Vue 3/Nuxt", "TypeScript", "Tailwind CSS", "WebGL/Three.js"] as const;
-const AI_SKILLS = ["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pinecone)"] as const;
-const ARCHITECTURE_SKILLS = ["Micro-frontends", "CI/CD Pipelines", "Performance Tuning", "System Design"] as const;
+const AI_SKILLS = ["OpenAI API", "LangChain.js", "Hugging Face", "Vector DBs (Pinecone)", "MCP / RAG"] as const;
+const GO_SKILLS = ["Go", "Gin", "Echo", "Fiber", "GORM", "go-zero", "Kratos"] as const;
+const WEB_SKILLS = ["React/Next.js", "Vue 3/Nuxt", "TypeScript", "Tailwind CSS", "WebGL/Three.js"] as const;
+const ARCHITECTURE_SKILLS = ["Microservices", "CI/CD Pipelines", "Performance Tuning", "System Design"] as const;
 const ZEACT_TAGS = ["React 18", "TypeScript", "Canvas", "Vitest"] as const;
 const RIVO_TAGS = ["Python", "Multi-Agent", "MCP", "A2A", "RAG"] as const;
 const SAFEGUARD_TAGS = ["Chrome Extension", "Web Security", "CSP", "XSS", "Headers"] as const;
@@ -42,7 +43,7 @@ const i18nData = {
     hero_query: "Querying identity profile...",
     hero_hi: "Hi, I'm",
     hero_desc:
-      "Bridging the gap between cutting-edge AI models and exceptional user interfaces. Specializing in high-performance web applications and intelligent agent integrations.",
+      "AI full-stack engineer building AI-native products end to end — agent workflows, Go backend services, and the interfaces that make them usable.",
     hero_btn_repo: "View Git Graph",
     hero_btn_resume: "Resume.pdf",
     skip_to_content: "Skip to main content",
@@ -54,8 +55,9 @@ const i18nData = {
     status_unavailable: "GitHub is temporarily unavailable.",
     status_repository: "Repository",
     skills_title: "Tech Stack & Capabilities",
-    skill_frontend: "Frontend Core",
-    skill_ai: "AI Integration",
+    skill_ai: "AI Engineering",
+    skill_go: "Go & Backend",
+    skill_web: "Full-Stack Web",
     skill_arch: "Architecture",
     projects_eyebrow: "Selected Builds",
     projects_title: "Personal Projects",
@@ -90,15 +92,15 @@ const i18nData = {
     wechat_hint: "Read a recent article on WeChat",
     exp_title: "Experience Log",
     exp_view_all: "View Full Log",
-    exp_job0_title: "Software Engineer",
+    exp_job0_title: "Full-Stack Engineer",
     exp_job0_period: "2026.08 - Present",
     exp_job0_org: "@ Baidu",
-    exp_job0_desc: "Currently working as a Software Engineer at Baidu.",
+    exp_job0_desc: "Full-stack engineer at Baidu PSIG (Wenku team), building products for the Daogu business.",
     exp_job1_title: "Software Engineer",
     exp_job1_period: "2024.07 - 2026.06",
     exp_job1_org: "@ Meituan",
     exp_job1_desc:
-      "Owned frontend architecture, performance, and stability for Meituan's medical-aesthetics live-commerce products across WeChat Mini Programs, React Native, and React SaaS.",
+      "Owned architecture, performance, and stability for Meituan's medical-aesthetics live-commerce products across WeChat Mini Programs, React Native, and React SaaS.",
     exp_job2_title: "East China Normal University",
     exp_job2_period: "2017 - 2024",
     exp_job2_org: "@ Shanghai",
@@ -116,7 +118,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent-readable profile summary",
     agent_summary_body:
-      "Kertin is a frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, Safeguard, and Rewind, a durable Go agent runtime.",
+      "Kertin is an AI full-stack engineer working across AI agents, Go backend services, and full-stack web applications. Tech stack: Go, Gin, Echo, Fiber, GORM, React, Next.js, TypeScript, and SQLite. Contact email: kkertin1214@gmail.com. Main projects: Zeact, Rivo, Safeguard, and Rewind, a durable Go agent runtime.",
   },
   cn: {
     nav_brand: "管理员",
@@ -130,7 +132,7 @@ const i18nData = {
     hero_query: "正在查询身份配置...",
     hero_hi: "你好，我是",
     hero_desc:
-      "我主要做前端工程，也在研究怎么把 AI Agent 接进实际产品。平时比较在意性能和交互细节，做出来的东西得先好用。",
+      "AI 全栈工程师，做从 Agent 工作流、Go 后端服务到产品体验的端到端开发，把模型能力做成真正好用的产品。",
     hero_btn_repo: "查看Git提交",
     hero_btn_resume: "个人简历.pdf",
     skip_to_content: "跳到主要内容",
@@ -142,12 +144,13 @@ const i18nData = {
     status_unavailable: "暂时无法读取 GitHub 提交。",
     status_repository: "代码仓库",
     skills_title: "技术栈与能力",
-    skill_frontend: "前端核心",
-    skill_ai: "AI集成",
+    skill_ai: "AI 工程",
+    skill_go: "Go 与后端",
+    skill_web: "全栈 Web",
     skill_arch: "架构设计",
     projects_eyebrow: "自己写的",
     projects_title: "个人项目",
-    projects_intro: "我自己做的一些东西，主要围绕前端性能、AI Agent、运行可靠性和 Web 安全。代码都在 GitHub。",
+    projects_intro: "我自己做的一些东西，主要围绕 AI Agent、全栈工程、性能和 Web 安全。代码都在 GitHub。",
     project_status: "还在更新",
     project_planned_status: "设计中",
     project_source: "查看源码",
@@ -178,15 +181,15 @@ const i18nData = {
     wechat_hint: "读一篇最近的文章",
     exp_title: "经验日志",
     exp_view_all: "查看完整日志",
-    exp_job0_title: "软件工程师",
+    exp_job0_title: "全栈开发工程师",
     exp_job0_period: "2026年08月 - 至今",
     exp_job0_org: "@ 百度",
-    exp_job0_desc: "目前在百度担任软件工程师。",
+    exp_job0_desc: "在百度 PSIG 事业群文库组负责捣谷相关业务的全栈开发。",
     exp_job1_title: "软件工程师",
     exp_job1_period: "2024年07月 - 2026年06月",
     exp_job1_org: "@ 美团",
     exp_job1_desc:
-      "在美团医美业务负责私域直播产品的前端架构、性能与稳定性治理，覆盖微信小程序、React Native 和 React SaaS。",
+      "在美团医美业务负责私域直播产品的架构、性能与稳定性治理，覆盖微信小程序、React Native 和 React SaaS。",
     exp_job2_title: "华东师范大学",
     exp_job2_period: "2017 - 2024",
     exp_job2_org: "@ 上海",
@@ -204,7 +207,7 @@ const i18nData = {
     agent_friendly_badge: "This is an agent-friendly website",
     agent_summary_title: "Agent 可读的个人信息摘要",
     agent_summary_body:
-      "Kertin 是一名前端工程师，关注 React、Next.js、TypeScript、Web 性能、AI Agent 工程和前端安全。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo、Safeguard，以及可恢复的 Go Agent 运行时 Rewind。",
+      "Kertin 是一名 AI 全栈工程师，专注 AI Agent、Go 后端服务与全栈 Web 应用，技术栈包括 Go、Gin、Echo、Fiber、GORM、React、Next.js、TypeScript 与 SQLite。联系邮箱：kkertin1214@gmail.com。主要项目包括 Zeact、Rivo、Safeguard，以及可恢复的 Go Agent 运行时 Rewind。",
   },
 };
 
@@ -626,22 +629,6 @@ export default function PortfolioPage() {
             <div className={styles.skillsGrid}>
               <div>
                 <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                  {t.skill_frontend}
-                </h4>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                  {FRONTEND_SKILLS.map((s) => (
-                    <SkillTag key={s} accent="cyan">
-                      {s}
-                    </SkillTag>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 2v20"></path>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -651,6 +638,40 @@ export default function PortfolioPage() {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
                   {AI_SKILLS.map((s) => (
                     <SkillTag key={s} accent="purple">
+                      {s}
+                    </SkillTag>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="4" width="18" height="6" rx="2" ry="2"></rect>
+                    <rect x="3" y="14" width="18" height="6" rx="2" ry="2"></rect>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    <line x1="7" y1="17" x2="7.01" y2="17"></line>
+                  </svg>
+                  {t.skill_go}
+                </h4>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                  {GO_SKILLS.map((s) => (
+                    <SkillTag key={s} accent="cyan">
+                      {s}
+                    </SkillTag>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h4 style={{ fontSize: "0.875rem", fontWeight: 500, color: "var(--text-secondary)", marginBottom: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  {t.skill_web}
+                </h4>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                  {WEB_SKILLS.map((s) => (
+                    <SkillTag key={s} accent="blue">
                       {s}
                     </SkillTag>
                   ))}

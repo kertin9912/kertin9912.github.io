@@ -2,20 +2,26 @@
   "name": "Kertin",
   "url": "https://kertin9912.github.io/",
   "email": "kkertin1214@gmail.com",
-  "role": "Frontend Engineer",
+  "role": "AI Full-Stack Engineer",
   "agentFriendly": true,
   "agentFriendlyStatement": "This is an agent-friendly website.",
-  "summary": "Frontend engineer focused on React, Next.js, TypeScript, Web performance, AI agent engineering, and frontend security.",
+  "summary": "AI full-stack engineer focused on AI agents, Go backend services, and full-stack web applications. Works across the stack with Go, Gin, Echo, Fiber, GORM, React, Next.js, TypeScript, and SQLite.",
   "skills": [
+    "AI agent engineering",
+    "Go",
+    "Gin",
+    "Echo",
+    "Fiber",
+    "GORM",
+    "go-zero",
+    "Kratos",
     "React",
     "Next.js",
     "TypeScript",
-    "Go",
     "SQLite",
     "Vue",
-    "Frontend architecture",
+    "System design",
     "Performance tuning",
-    "AI agent integration",
     "Web security"
   ],
   "projects": [
@@ -35,7 +41,7 @@
     {
       "name": "Safeguard",
       "status": "active",
-      "description": "Chrome extension for active-tab frontend security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure.",
+      "description": "Chrome extension for active-tab web security review, covering response headers, CSP, third-party scripts, mixed content, unsafe DOM patterns, iframe sandbox gaps, cookie policy signals, and source map exposure.",
       "source": "https://github.com/kertin9912/kertin9912.github.io/tree/main/safeguard-extension",
       "demo": "https://kertin9912.github.io/safeguard"
     },
@@ -51,7 +57,7 @@
     {
       "organization": "Baidu",
       "period": "2026-08 to Present",
-      "title": "Software Engineer"
+      "title": "Full-Stack Engineer"
     },
     {
       "organization": "Meituan",

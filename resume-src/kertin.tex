@@ -1,0 +1,127 @@
+%-------------------------
+% Resume in Latex (English)
+% Author : Ge Jin (Leo)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.48in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontspec}
+
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Arial}}
+
+\linespread{0.99}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{
+  leftmargin=1.18em,
+  topsep=1.2pt,
+  itemsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newcommand{\resumeSection}[1]{%
+  \vspace{3.5pt}
+  {\normalsize\bfseries #1}\par
+  \vspace{1.5pt}\hrule\vspace{2.7pt}
+}
+
+\newcommand{\entryHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\newcommand{\entrySubHeader}[2]{%
+  {\small #1}\hfill{\small #2}\par
+}
+
+\newcommand{\projectHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\begin{document}
+
+%---------- Header ----------
+\begin{center}
+  {\Large\textbf{Jin Ge (Kertin)}} \quad
+  {\small
+  +86 13961173015 \enspace|\enspace
+  \href{mailto:kkertin1214@gmail.com}{kkertin1214@gmail.com} \enspace|\enspace
+  Dec 1999 \enspace|\enspace
+  \href{https://kertin9912.github.io}{kertin9912.github.io}
+  }
+\end{center}
+\vspace{-5pt}
+
+%----------- Summary ----------
+\resumeSection{Summary}
+\begin{itemize}
+  \item AI Full-Stack Engineer with an M.S. in Computer Science from East China Normal University. Currently a Full-Stack Engineer at Baidu PSIG (Wenku team); former Meituan L6 Software Engineer. Focused on AI Agent engineering, Go backend services, and full-stack web applications.
+\end{itemize}
+
+%----------- Education ----------
+\resumeSection{Education}
+\entrySubHeader{\textbf{East China Normal University} \quad B.Eng. in Computer Science}{Sep 2017 – Jun 2021}
+\entrySubHeader{\textbf{East China Normal University} \quad M.Eng. in Big Data Technology and Engineering}{Sep 2021 – Jun 2024}
+
+%----------- Experience ----------
+\resumeSection{Experience}
+\entryHeader{Baidu \quad PSIG – Wenku Team}{Aug 2026 – Present}
+\entrySubHeader{Full-Stack Engineer \quad Daogu Business}{Beijing}
+\begin{itemize}
+  \item Build full-stack products for Baidu's Daogu business, covering requirement analysis, technical design, and end-to-end implementation.
+\end{itemize}
+\vspace{2pt}
+
+\entryHeader{Meituan (Shanghai Hanhai Information Technology Co., Ltd.) \quad Software Engineer (L6)}{Jul 2024 – Jun 2026}
+\entrySubHeader{Core Local Commerce Platform – Healthcare Technology}{Shanghai}
+\begin{itemize}
+  \item Developed the private livestream mini-program and SaaS platform for medical aesthetics, covering product listing, detail, checkout and sharing workflows, supporting over \textbf{RMB 1B+} in livestream revenue.
+  \item Led or contributed to group-buying marketing integration, user-state pricing consistency, and AI Agent workspace development, with experience in cross-system collaboration, real-time transaction flows and desktop Agent engineering.
+\end{itemize}
+
+%----------- Projects ----------
+\resumeSection{Projects}
+
+\projectHeader{Group Buying Marketing System for Private Livestream}{Mar 2025}
+\begin{itemize}
+  \item Integrated group-buying capabilities into the SaaS platform, implementing SSO initialization, permission control and product validation while coordinating backend ownership verification.
+  \item Designed end-to-end transaction consistency across product list, detail page, campaign page and checkout by mapping campaign, product, group instance and user eligibility into unified pricing and interaction states.
+  \item Built sharing and referral workflows with re-validation of eligibility, inventory and group status before checkout, increasing viral GTV contribution to \textbf{15\%}.
+\end{itemize}
+
+\projectHeader{Real-Time User State Consistency for Livestream Product Shelf}{May 2025}
+\begin{itemize}
+  \item Replaced Pike as a pricing source with an event trigger, refreshing user-specific price, inventory and promotion states to maintain consistency across product list, detail page and checkout.
+  \item Designed a 1-second batching queue with request deduplication, batch fetching, tab-aware refresh and full-refresh escalation, significantly reducing request bursts during large-scale updates.
+  \item Introduced timestamp watermarking and tab validation to discard stale responses and prevent outdated state overrides, covering \textbf{10+} categories of real-time events.
+\end{itemize}
+
+\projectHeader{Healthcare AI Agent}{Mar 2026 – Jun 2026}
+\begin{itemize}
+  \item Unified runtime streaming events including model output, tool execution, confirmations and errors into a unified message model for reusable UI rendering.
+  \item Implemented multi-session isolation with task routing, workspace mapping, keep-alive and message persistence, preventing stream conflicts during session switching.
+  \item Integrated MCP tool discovery and Skill loading with permission control, output filtering and data masking to improve tool safety and context quality.
+\end{itemize}
+
+%----------- Skills ----------
+\resumeSection{Skills}
+\begin{itemize}
+  \item \textbf{AI \& Agents:} ReAct, Plan-and-Execute, Tool Calling, MCP, Skills, RAG, Streaming Events, Session Recovery.
+  \item \textbf{Languages \& Backend:} Go (Gin, Echo, Fiber, GORM, go-zero, Kratos), Node.js, Koa, Python, Flask, RESTful APIs, Authentication, API Integration.
+  \item \textbf{Web \& Cross-Platform:} JavaScript, TypeScript, React, WeChat Mini Program, Vite, Webpack, Electron, React Native.
+  \item \textbf{Data \& Visualization:} ECharts, D3.js, Business Dashboards; SQLite.
+\end{itemize}
+
+\end{document}

@@ -1,10 +1,10 @@
 # Safeguard
 
-Safeguard is a Chrome/Chromium extension for frontend security review. It audits the active tab from inside the browser instead of asking users to paste URLs into a website.
+Safeguard is a Chrome/Chromium extension for web security review. It audits the active tab from inside the browser instead of asking users to paste URLs into a website.
 
 ## Why this is an extension
 
-A website cannot reliably inspect another site's response headers, cookies, DOM, iframes, mixed content, or runtime script surface because of browser security boundaries. A browser extension can work with the active tab and capture main-document response headers through Manifest V3 APIs, so the feedback is closer to how frontend engineers actually debug a page.
+A website cannot reliably inspect another site's response headers, cookies, DOM, iframes, mixed content, or runtime script surface because of browser security boundaries. A browser extension can work with the active tab and capture main-document response headers through Manifest V3 APIs, so the feedback is closer to how web engineers actually debug a page.
 
 ## Current MVP
 
@@ -25,4 +25,4 @@ A website cannot reliably inspect another site's response headers, cookies, DOM,
 
 ## Limits
 
-This is not a penetration-testing tool. It is a frontend security review assistant for first-pass checks. Some signals depend on browser extension API visibility and page timing. Findings should be confirmed manually before being treated as production security issues.
+This is not a penetration-testing tool. It is a web security review assistant for first-pass checks. Some signals depend on browser extension API visibility and page timing. Findings should be confirmed manually before being treated as production security issues.

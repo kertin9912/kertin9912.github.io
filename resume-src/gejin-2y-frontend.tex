@@ -1,0 +1,131 @@
+%-------------------------
+% Resume in Latex
+% Author : Ge Jin (Leo)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.48in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{\setCJKmainfont{Noto Serif CJK SC}}
+\IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{Noto Sans CJK SC}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Arial}}
+
+\linespread{0.99}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{
+  leftmargin=1.18em,
+  topsep=1.2pt,
+  itemsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newcommand{\resumeSection}[1]{%
+  \vspace{3.5pt}
+  {\normalsize\bfseries #1}\par
+  \vspace{1.5pt}\hrule\vspace{2.7pt}
+}
+
+\newcommand{\entryHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\newcommand{\entrySubHeader}[2]{%
+  {\small #1}\hfill{\small #2}\par
+}
+
+\newcommand{\projectHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\begin{document}
+
+%---------- Header ----------
+\begin{center}
+  {\Large\textbf{葛进}} \quad
+  {\small
+  13961173015 \enspace|\enspace
+  \href{mailto:kkertin1214@gmail.com}{kkertin1214@gmail.com} \enspace|\enspace
+  1999-12 男 \enspace|\enspace
+  \href{https://kertin9912.github.io}{kertin9912.github.io}
+  }
+\end{center}
+\vspace{-5pt}
+
+%----------- Basic ----------
+\resumeSection{基本信息}
+\begin{itemize}
+  \item 985 计算机本硕，AI 全栈工程师，现任百度 PSIG 事业群文库组全栈开发，曾任美团 L6 软件工程师。
+\end{itemize}
+
+%----------- Education ----------
+\resumeSection{教育经历}
+\entrySubHeader{\textbf{华东师范大学} \quad 计算机科学与技术 \quad 本科}{2017年09月 - 2021年06月 \quad 上海}
+\entrySubHeader{\textbf{华东师范大学} \quad 大数据技术与工程 \quad 硕士}{2021年09月 - 2024年06月 \quad 上海}
+
+%----------- Experience ----------
+\resumeSection{工作经历}
+\entryHeader{百度 \quad 职级：7级}{2026年08月 - 至今}
+\entrySubHeader{全栈开发工程师 \quad PSIG 事业群-文库组-捣谷业务}{北京}
+\begin{itemize}
+  \item 负责捣谷相关业务的全栈开发，参与需求分析、技术方案设计与前后端实现。
+\end{itemize}
+\vspace{2pt}
+
+\entryHeader{汉海信息技术（上海）有限公司（美团） \quad 职级：L6}{2024年07月 - 2026年06月}
+\entrySubHeader{软件工程师 \quad 核心本地商业-业务研发平台-医药健康技术部-消费医疗组}{上海}
+
+\begin{itemize}
+  \item 负责美团医美私域直播小程序及 SaaS 后台研发，覆盖货架、详情、提单、分享等交易链路，支撑私域直播财收 \textbf{10 亿+}。
+  \item 主导/参与拼团营销接入、用户态价格一致性治理和 AI Agent 工作台建设，具备跨系统协同、高频实时链路治理与桌面端 Agent 工程化经验。
+\end{itemize}
+
+%----------- Projects ----------
+\resumeSection{项目经历}
+
+\projectHeader{私域直播拼团营销链路建设}{2025年03月}
+\begin{itemize}
+  \item B 端跨系统接入：在美播 SaaS 承接拼团配置，完成 SSO/EP/Passport 登录态初始化、入口权限展示和商品规则前置校验；配合后端校验商家、直播间与活动归属，规避跨商家编辑和非法配置。
+  \item C 端路径控制：拆分货架、商详、活动页、提单页职责，将活动/商品/团实例/用户资格/价格状态映射为展示价、按钮和跳转动作，避免货架可拼、商详不可拼、提单变价。
+  \item 分享回流一致性：围绕直播间、活动、团实例和商品建立回流上下文，回流后重查用户态资格、库存和团状态，提单以交易报价强校验；场均裂变 GTV 占比提升至 \textbf{15\%}。
+\end{itemize}
+
+\projectHeader{直播间实时货架用户态一致性治理}{2025年05月}
+\begin{itemize}
+  \item Pike 用户态缺失：将 Pike 从价格数据源改为刷新触发器，收到商品变化后重查当前用户态价格、优惠、库存和可买状态，统一货架、商详、提单口径。
+  \item 高频消息治理：设计 1 秒窗口刷新队列，支持同商品去重、商品批量请求、分 tab 刷新和全量任务升级，降低批量上架、库存变更、排序调整下的请求洪峰和页面更新压力。
+  \item 乱序/错刷治理：为刷新请求增加时间戳水位和当前 tab 校验，丢弃过期响应，避免旧数据覆盖新状态和跨 tab 错刷；治理 \textbf{10+} 类实时事件。
+\end{itemize}
+
+\projectHeader{医疗 AI Agent 工作台建设}{2026年03月 - 2026年06月}
+\begin{itemize}
+  \item 事件流适配：将 Runtime 的模型增量、工具开始/结果、用户确认、错误、结束等事件统一转换为消息模型，收口文本、工具卡片和状态提示，降低 UI 组件耦合。
+  \item 多会话隔离：围绕会话、流式任务和工作目录建立事件归属映射，结合轻量 keep-alive 和消息持久化，避免会话切换时串流、丢进度和旧流覆盖。
+  \item 工具与数据安全：主进程注入 MCP 服务配置，由 Runtime 通过工具列表接口发现工具定义；按需加载 Skill 摘要和 SKILL.md，配合工具分组、结果裁剪、权限校验和脱敏，控制上下文污染和数据风险。
+\end{itemize}
+
+%----------- Skills ----------
+\resumeSection{专业技能}
+\begin{itemize}
+  \item \textbf{AI Agent：}理解 ReAct、Plan-and-Execute、Tool Calling、MCP/Skill、RAG，具备流式事件和多会话恢复经验。
+  \item \textbf{Go 与后端：}Go、Gin、Echo、Fiber、GORM、go-zero、Kratos；Node.js、Koa、Python/Flask、RESTful API、登录鉴权、接口联调与自动化脚本。
+  \item \textbf{全栈与跨端：}JS/TS、React、微信小程序、Vite、Webpack；具备 Electron、React Native 与小程序开发经验。
+  \item \textbf{数据可视化：}ECharts、D3.js，具备指标看板和经营数据图表开发经验。
+\end{itemize}
+
+\end{document}

@@ -306,7 +306,7 @@ function ProjectVisual({ variant, accent }: { variant: "zeact" | "rivo" | "safeg
 
   if (variant === "safeguard") {
     return (
-      <svg viewBox="0 0 420 150" role="img" aria-label="Frontend security scan preview">
+      <svg viewBox="0 0 420 150" role="img" aria-label="Web security scan preview">
         <defs>
           <linearGradient id="safeguard-shield" x1="0" y1="0" x2="1" y2="1">
             <stop stopColor="#22c55e" stopOpacity="0.95" />
