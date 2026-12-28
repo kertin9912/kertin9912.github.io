@@ -3,7 +3,7 @@ import { Fira_Code, Inter } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://kertin9912.github.io";
-const SITE_TITLE = "Kertin | AI 全栈工程师";
+const SITE_TITLE = "Kertin | AI Full-Stack Engineer";
 const SITE_DESCRIPTION =
   "Kertin's personal portfolio covering AI full-stack engineering, Go backend services, AI agent projects, Web security work, experience, resume, and contact information.";
 
@@ -57,7 +57,7 @@ const structuredData = {
   name: "Kertin",
   url: SITE_URL,
   email: "mailto:kkertin1214@gmail.com",
-  jobTitle: "AI 全栈工程师",
+  jobTitle: "AI Full-Stack Engineer",
   knowsAbout: [
     "AI engineering",
     "Full-stack engineering",
