@@ -1,0 +1,131 @@
+%-------------------------
+% Resume in Latex
+% Author : Ge Jin (Leo)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.48in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{\setCJKmainfont{Noto Serif CJK SC}}
+\IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{Noto Sans CJK SC}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Arial}}
+
+\linespread{0.99}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+\setlist[itemize]{
+  leftmargin=1.18em,
+  topsep=1.2pt,
+  itemsep=1.2pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newcommand{\resumeSection}[1]{%
+  \vspace{3.5pt}
+  {\normalsize\bfseries #1}\par
+  \vspace{1.5pt}\hrule\vspace{2.7pt}
+}
+
+\newcommand{\entryHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\newcommand{\entrySubHeader}[2]{%
+  {\small #1}\hfill{\small #2}\par
+}
+
+\newcommand{\projectHeader}[2]{%
+  \begin{tabularx}{\textwidth}{Xr}
+    \textbf{#1} & \textbf{\small #2}
+  \end{tabularx}
+}
+
+\begin{document}
+
+%---------- Header ----------
+\begin{center}
+  {\Large\textbf{葛进}} \quad
+  {\small
+  13961173015 \enspace|\enspace
+  \href{mailto:kkertin1214@gmail.com}{kkertin1214@gmail.com} \enspace|\enspace
+  \href{https://kertin9912.github.io}{kertin9912.github.io} \enspace|\enspace
+  \href{https://kertin-blog.kkertin1214.workers.dev}{kertin-blog.kkertin1214.workers.dev}
+  }
+\end{center}
+\vspace{-5pt}
+
+%----------- Basic ----------
+\resumeSection{基本信息}
+\begin{itemize}
+  \item 6 年美股二级市场交易与研究经验（2020 年起），2022 年起系统化记录投研思考，已发布 33 篇投研长文（约 3.2 万字）。华东师范大学计算机硕士、AI 全栈工程师；具备估值建模、财报拆解、宏观跟踪与投研 Agent 工程化能力。求职方向：美股研究员 / AI 投研。
+\end{itemize}
+
+%----------- Education ----------
+\resumeSection{教育经历}
+\entrySubHeader{\textbf{华东师范大学} \quad 计算机科学与技术 \quad 本科}{2017年09月 - 2021年06月 \quad 上海}
+\entrySubHeader{\textbf{华东师范大学} \quad 大数据技术与工程 \quad 硕士}{2021年09月 - 2024年06月 \quad 上海}
+
+%----------- Research ----------
+\resumeSection{投研经历}
+\entryHeader{独立美股研究 \quad kertin-blog 主理人}{2022年01月 - 至今}
+\begin{itemize}
+  \item 体系化输出：持续跟踪美联储政策、流动性、美股指数与 AI 科技产业链，累计发布 33 篇中文投研长文（约 3.2 万字）与 16 张自制图表，覆盖宏观、估值、AI 资本开支、存储周期、油价与 ETF。
+  \item 框架与验证：确立「恐慌均值回归 + 动物精神」两大投资基准，维护 11 家「获准公司」观察名单；以长期限纳指看涨期权捕捉恐慌后的不对称机会，并在公开复盘中标注对错（2025-04「投降式抛售之后」已验证正确）。
+  \item 个股深度：2026 年连续拆解 TSM、NVDA、Google、Microsoft、Amazon、Sandisk 的季度财报，对比一致预期，拆解收入结构、利润率、指引、CAPEX、现金流与回购，识别一次性收益与估值假设。
+\end{itemize}
+
+%----------- AI research engineering ----------
+\resumeSection{AI 投研工程与 Skills}
+\begin{itemize}
+  \item \textbf{AI-SKILLs：}把估值、AI Capex、观察名单与报告写作方法封装为 5 个可安装的 Agent Skills——equity-valuation、ai-capex-tracker、watchlist-sentinel、report-writer、research-mcp；含 SKILL.md、可运行 Python CLI、示例与引用，附 zip 安装包与 manifest，可用于 Claude Code / Codex / DeepSeek Harness。
+  \item \textbf{代表能力：}equity-valuation 覆盖 FCFF DCF / DDM / 相对估值 / NAV 与三情景；watchlist-sentinel 将 11 家「获准公司」按规则分为 intact / watch / at-risk；research-mcp 提供 search\_essays / get\_essay / get\_verdict 三个工具。
+  \item \textbf{数据与产品：}Vite + React + Cloudflare Workers + D1/R2 的三语投研博客，接入 SPY / QQQ / NVDA 行情图，上线克利夫兰联储通胀 Nowcast、亚特兰大联储 GDPNow 卡片（服务端校验、30 分钟缓存与 stale 回退），并生成 llms.txt、agent-index.json 与文章 Markdown 镜像。
+  \item \textbf{代表作品：}《股价估值》《美国大型 ETF 发行商研究》《AI CAPEX 正在吞噬科技巨头的股票回购吗？》等。
+\end{itemize}
+
+%----------- Experience ----------
+\resumeSection{工作经历}
+\entryHeader{百度 \quad 全栈开发工程师}{2026年08月 - 至今}
+\entrySubHeader{PSIG 事业群-文库组-捣谷业务}{北京}
+\begin{itemize}
+  \item 负责百度 PSIG 事业群文库组捣谷相关业务的全栈开发，参与需求分析、技术方案设计与前后端实现。
+\end{itemize}
+
+\entryHeader{美团 \quad 软件工程师（L6）}{2024年07月 - 2026年06月}
+\entrySubHeader{核心本地商业-业务研发平台-医药健康技术部-消费医疗组}{上海}
+\begin{itemize}
+  \item 负责医美私域直播小程序及 SaaS 后台研发，覆盖货架、详情、提单、分享交易链路，支撑私域直播财收 \textbf{10 亿+}。
+  \item 主导实时价格一致性治理：设计 1 秒窗口刷新队列、同商品去重与时间戳水位校验，治理 \textbf{10+} 类实时事件；建设业务指标与性能监控大盘。
+  \item 参与医疗 AI Agent 工作台：将模型增量、工具调用、用户确认等流式事件统一为消息模型，实现多会话隔离、上下文压缩与断点恢复；接入 MCP 工具发现、Skill 加载、权限校验与脱敏。
+  \item 基于 Spec Coding 沉淀需求、设计、任务拆解与验证流程，以插件 / Skill 形式沉淀 AI Coding 的标准化步骤。
+\end{itemize}
+
+%----------- AI projects ----------
+\resumeSection{AI Agent 项目}
+\begin{itemize}
+  \item \textbf{Rivo（AI Agent 工程实验室）}：实现 ReAct、Plan-and-Execute、多 Agent 协作、MCP、长期记忆与 RAG。
+  \item \textbf{Rewind（Go Agent Runtime）}：将每次 LLM / 工具调用 journal 到 SQLite，支持崩溃续跑、幂等重试与离线回放，适合长时运行的投研 Agent。
+\end{itemize}
+
+%----------- Skills ----------
+\resumeSection{专业技能}
+\begin{itemize}
+  \item \textbf{投研分析：}DCF、DDM、FCFF / FCFE、P/E、P/S、P/B、EV/EBITDA、NAV；情景分析与敏感性分析；财报拆解；美联储政策、流动性、利率、通胀与油价。可阅读英文财报与电话会资料。
+  \item \textbf{AI 投研：}投研方法论 $\rightarrow$ 可复用的 AI-SKILLs / Prompt / Agent 工作流；信息采集、财报解析与动态跟踪；MCP、RAG、ReAct、Tool Calling；熟悉 Codex、Claude Code CLI 与 Spec Coding 工作流。
+  \item \textbf{工程与数据：}Python、Go（Gin / Echo / Fiber / GORM / go-zero / Kratos）、TypeScript、React / Next.js、Node.js、SQLite、RESTful API、ECharts / D3.js。
+\end{itemize}
+
+\end{document}
